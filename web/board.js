@@ -22,9 +22,33 @@ class Board {
 	/** How many rows a rollover discards. */
 	static MAX_DISCARD_COUNT = 2;
 	static DISCARD_TIME = 420;
+	/**
+	 * The top row rolls over the top of a wheel, like a paddle on a water mill. These distances
+	 * are in tiles. They shrink the row a lot, but it never grows enough to cover the next row.
+	 */
+	static WHEEL_RADIUS = 3.6;
+	/** How far away the viewer is. Smaller numbers exaggerate the perspective. */
+	static WHEEL_VIEW_DISTANCE = 1;
+	/** How far the viewer's eyes are above the middle of the top row. */
+	static WHEEL_EYE_HEIGHT = 0.2;
+	/** How far the top edge of the top row rises. There isn't much space above the board. */
+	static WHEEL_RISE = 0.1;
+	/**
+	 * The solved word rolls down a smaller, closer wheel. Its top edge always stays the same
+	 * width, so this makes up for that by shrinking the bottom edge more.
+	 */
+	static DOWN_WHEEL_RADIUS = 1;
+	static DOWN_WHEEL_VIEW_DISTANCE = 0.7;
 	/** Lets the discarded rows get out of the way before others move into their place. */
 	static SLIDE_UP_DELAY = 220;
 	static SLIDE_UP_TIME = 600;
+	/**
+	 * If there are only two guesses, then the second one follows the first over the top of the
+	 * wheel. This is just before the first is gone, so the wheel never seems to stop.
+	 */
+	static SECOND_ROLL_DELAY = 320;
+	/** How much longer the empty rows wait for the second guess to get out of the way. */
+	static SECOND_ROLL_EXTRA_DELAY = 200;
 	static RECOLOR_COLUMN_STAGGER = 60;
 	static RECOLOR_ROW_STAGGER = 45;
 	static SQUASH_TIME = 450;
@@ -33,6 +57,8 @@ class Board {
 	static STAMP_TIME = 130;
 	/** How much larger a letter is when it's first typed; 0 is no zoom. */
 	static STAMP_ZOOM = 0.4;
+	/** The space on each side of a tile, as a fraction of its cell. */
+	static TILE_GAP = 0.06;
 	/** How far the rows overshoot when they slide up; 0 is no bounce. */
 	static BOUNCE = 2.6;
 	/** The outline around the current row is dashed when the row can't be the answer. */
@@ -57,8 +83,9 @@ class Board {
 	 * - reveal: spread each color across the newest guess. Then correct tiles swell, tiles
 	 *   in the wrong place wobble, and tiles that aren't in the word shrink.
 	 * - solved: fill the newest guess with color while its tiles rock, because it's correct.
-	 * - roll: discard the first and last guesses, slide the other rows up, and bring in
-	 *   empty rows from below.
+	 * - roll: roll the first guess up over the top, roll the last guess down while it hangs
+	 *   from the row above it, slide the other rows up, and bring in empty rows from below.
+	 *   If there are only two guesses, then they both roll up over the top, one after the other.
 	 * - recolor: spread the new colors over the old colors of every guess.
 	 * - squash: squash the row being typed, because it isn't a valid guess.
 	 */
@@ -68,6 +95,8 @@ class Board {
 	#duration = 0;
 	#onFinish = null;
 	#framePending = false;
+	/** An image of the row that is rolling away. */
+	#rowImage = document.createElement('canvas');
 
 	/** The row the highlight is on or sliding to. */
 	#highlightRow = 0;
@@ -135,7 +164,7 @@ class Board {
 
 	/** Slide the rows. Call this before the game itself rolls over. */
 	playRoll(onFinish) {
-		this.#play('roll', Board.SLIDE_UP_DELAY + Board.SLIDE_UP_TIME, onFinish);
+		this.#play('roll', this.#getSlideUpDelay() + Board.SLIDE_UP_TIME, onFinish);
 	}
 
 	/** Recolor the guesses. Call this after the game has rolled over. */
@@ -217,7 +246,7 @@ class Board {
 		// until now this described the guess that was being revealed
 		this.isImpossible = !new Clues(this.#game).canStartWith(this.#typed);
 		// move along with the other rows
-		this.#highlightStart = performance.now() + (this.#animation === 'roll' ? Board.SLIDE_UP_DELAY : 0);
+		this.#highlightStart = performance.now() + (this.#animation === 'roll' ? this.#getSlideUpDelay() : 0);
 		this.#requestFrame();
 	}
 
@@ -279,24 +308,95 @@ class Board {
 	}
 
 	#paintRow(g, row, x, y, pitch) {
+		if (this.#animation === 'roll' && (row === 0 || row === this.#guesses.length - 1)) {
+			let t = this.#getWheelTurn(0);
+			// with only one or two guesses there's no row for the solved word to hang from
+			const down = row > 1;
+			if (down) {
+				// hang from the row above, which is sliding up
+				y -= pitch * this.#getSlideDistance(1);
+			} else {
+				y -= pitch * Board.WHEEL_RISE * t;
+				if (row === 1) {
+					// follow the bottom edge of the top row, and then roll up after it
+					y -= pitch * (1 - new Wheel(t, false).rowHeight);
+					t = this.#getWheelTurn(Board.SECOND_ROLL_DELAY);
+				}
+			}
+			this.#paintRowOnWheel(g, row, x, y, pitch, t, down);
+			return;
+		}
 		g.save();
 		if (this.#animation === 'roll') {
-			const isSolvedWord = row === this.#guesses.length - 1;
-			if (row === 0 || isSolvedWord) {
-				const t = this.#progress(0, Board.DISCARD_TIME) ** 1.4;
-				const distance = (x + pitch * WORD_LENGTH) * t;
-				x += isSolvedWord ? distance : -distance;
-				g.globalAlpha = 1 - t;
-			} else {
-				const t = this.#progress(Board.SLIDE_UP_DELAY, Board.SLIDE_UP_TIME);
-				// the empty rows also fill the gap left by the solved word
-				y -= pitch * Board.#easeOutBack(t, row < this.#guesses.length ? 1 : this.#getDiscardCount());
-				if (row >= MAX_ROWS)
-					g.globalAlpha = t;
-			}
+			// the empty rows also fill the gap left by the solved word
+			y -= pitch * this.#getSlideDistance(row < this.#guesses.length ? 1 : this.#getDiscardCount());
+			if (row >= MAX_ROWS)
+				g.globalAlpha = this.#progress(this.#getSlideUpDelay(), Board.SLIDE_UP_TIME);
 		}
 		for (let column = 0; column < WORD_LENGTH; column++)
 			this.#paintTile(g, row, column, x + column * pitch, y, pitch);
+		g.restore();
+	}
+
+	/** How far a wheel that starts after a delay has turned, from 0 to 1. */
+	#getWheelTurn(delay) {
+		return this.#progress(delay, Board.DISCARD_TIME) ** 1.2;
+	}
+
+	/** When the rows below the top row start to slide up. */
+	#getSlideUpDelay() {
+		return Board.SLIDE_UP_DELAY + (this.#guesses.length === 2 ? Board.SECOND_ROLL_EXTRA_DELAY : 0);
+	}
+
+	/** How many rows a row has moved up so far, if it's going to move a given number of rows. */
+	#getSlideDistance(rows) {
+		return Board.#easeOutBack(this.#progress(this.#getSlideUpDelay(), Board.SLIDE_UP_TIME), rows);
+	}
+
+	/**
+	 * Paint a row that is attached to the front of a wheel, which turns up (or down) and away
+	 * from the viewer until the row is edge-on and vanishes. Rolling down is a mirror image of
+	 * rolling up, except the edge nearest the viewer (the top) always stays the same width.
+	 *
+	 * A canvas can't draw in perspective, but every horizontal line in the row stays horizontal.
+	 * So this paints the row to an image, and then scales each line of it separately.
+	 *
+	 * @param y where the top edge of the row appears.
+	 * @param t how far the wheel has turned, from 0 to 1.
+	 */
+	#paintRowOnWheel(g, row, x, y, pitch, t, down) {
+		if (t >= 1)
+			return;
+		const wheel = new Wheel(t, down);
+
+		// work in the screen's pixels, so there are no seams between the lines
+		const pixels = g.getTransform().a;
+		const image = this.#rowImage;
+		image.width = Math.ceil(pitch * WORD_LENGTH * pixels);
+		image.height = Math.ceil(pitch * pixels);
+		const imageGraphics = image.getContext('2d');
+		imageGraphics.scale(pixels, pixels);
+		for (let column = 0; column < WORD_LENGTH; column++)
+			this.#paintTile(imageGraphics, row, column, column * pitch, 0, pitch);
+
+		const centerX = (x + pitch * WORD_LENGTH / 2) * pixels;
+		const topY = y * pixels;
+		const unit = pitch * pixels;
+		g.save();
+		g.resetTransform();
+		for (let lineY = Math.floor(topY); lineY < topY + wheel.rowHeight * unit; lineY++) {
+			const fromTop = (lineY + 0.5 - topY) / unit;
+			const line = wheel.getLine(down ? wheel.nearEdge + fromTop : wheel.farEdge - fromTop);
+			if (Math.abs(line) > 0.5)
+				continue;
+			let scale = wheel.getScale(line);
+			if (down)
+				// relative to the edge of the tiles nearest the viewer
+				scale /= wheel.getScale(Board.TILE_GAP - 0.5);
+			const width = image.width * scale;
+			const imageY = Math.min(image.height - 1, (down ? 0.5 + line : 0.5 - line) * image.height);
+			g.drawImage(image, 0, imageY, image.width, 1, centerX - width / 2, lineY, width, 1);
+		}
 		g.restore();
 	}
 
@@ -356,7 +456,7 @@ class Board {
 		g.scale(scaleX, scaleY);
 		g.translate(-centerX, -centerY - anchor);
 
-		const gap = pitch * 0.06;
+		const gap = pitch * Board.TILE_GAP;
 		const tile = { x: x + gap, y: y + gap, size: pitch - 2 * gap, radius: pitch * 0.07 };
 		const letterSize = pitch * 0.75 * letterScale;
 		if (mark === null || spread < 1) {
@@ -399,5 +499,52 @@ class Board {
 		}
 		if (letter)
 			Theme.paintLetter(g, letter, x + size / 2, y + size / 2, letterSize, Theme.getLetterColor(mark));
+	}
+}
+
+/**
+ * A row that is attached to the front of a wheel, which turns up and away from the viewer until
+ * the row is edge-on. All distances are in tiles, and heights are relative to the viewer's eyes.
+ * To roll down, turn this upside down.
+ */
+class Wheel {
+	#viewDistance;
+	#sin;
+	#cos;
+	/** The middle of the row. */
+	#middleHeight;
+	#middleDistance;
+
+	/** @param t how far the wheel has turned, from 0 to 1. */
+	constructor(t, down) {
+		const radius = down ? Board.DOWN_WHEEL_RADIUS : Board.WHEEL_RADIUS;
+		const eye = Board.WHEEL_EYE_HEIGHT;
+		this.#viewDistance = down ? Board.DOWN_WHEEL_VIEW_DISTANCE : Board.WHEEL_VIEW_DISTANCE;
+		const reach = this.#viewDistance + radius;
+		// the angle where the viewer sees the row edge-on
+		const maxAngle = Math.acos(radius / Math.hypot(reach, eye)) + Math.atan2(eye, reach);
+		this.#sin = Math.sin(maxAngle * t);
+		this.#cos = Math.cos(maxAngle * t);
+		this.#middleHeight = radius * this.#sin - eye;
+		this.#middleDistance = this.#viewDistance + radius * (1 - this.#cos);
+		/** Where the edges of the row appear. The near edge starts at the bottom. */
+		this.farEdge = (this.#middleHeight + this.#cos / 2) * this.getScale(0.5);
+		this.nearEdge = (this.#middleHeight - this.#cos / 2) * this.getScale(-0.5);
+	}
+
+	/** How large a line of the row appears, from 0.5 at its far edge to -0.5 at its near edge. */
+	getScale(line) {
+		return this.#viewDistance / (this.#middleDistance + line * this.#sin);
+	}
+
+	/** Which line of the row appears at a height. */
+	getLine(height) {
+		return (this.#viewDistance * this.#middleHeight - height * this.#middleDistance)
+			/ (height * this.#sin - this.#viewDistance * this.#cos);
+	}
+
+	/** How tall the row appears. */
+	get rowHeight() {
+		return this.farEdge - this.nearEdge;
 	}
 }

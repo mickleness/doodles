@@ -159,6 +159,11 @@ function submit() {
 		board.playSquash();
 		return;
 	}
+	if (game.isGuessed(typed)) {
+		setMessage('You already used this word, you cannot use it twice.');
+		board.playSquash();
+		return;
+	}
 	setMessage('');
 	game.guess(typed);
 	typed = '';

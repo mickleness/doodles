@@ -263,6 +263,11 @@ public class RolloverPanel extends JPanel {
 			board.playSquash();
 			return;
 		}
+		if (game.isGuessed(guess)) {
+			message.setText("You already used this word, you cannot use it twice.");
+			board.playSquash();
+			return;
+		}
 		typed.setLength(0);
 		message.setText(" ");
 		game.guess(guess);

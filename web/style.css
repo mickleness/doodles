@@ -207,6 +207,6 @@ dialog [data-close] { align-self: flex-end; min-width: 76px; height: 40px; }
 }
 
 /* Narrow windows, where the longest message needs two lines */
-@media (max-width: 350px) {
+@media (max-width: 355px) {
 	#message { height: 44px; align-content: center; text-wrap: balance; }
 }

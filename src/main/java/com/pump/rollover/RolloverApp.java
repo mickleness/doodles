@@ -61,6 +61,9 @@ public class RolloverApp extends JFrame {
 			and any remaining guesses are recolored based on the next secret word.
 
 			If you're stuck, click \"Show Hint\" for a few words to try.
+
+			Most of your guesses from one word may carry over to the next word, so it helps to always \
+			focus on unused letters. You cannot reuse the same word.
 			""".formatted(RolloverGame.WORD_COUNT, RolloverGame.MAX_ROWS);
 
 	/** Wide enough for each bullet to fit on one line. */

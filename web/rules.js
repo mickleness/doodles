@@ -75,7 +75,10 @@ class Game {
 	round = 0;
 	/** The number of guesses so far, including those that are no longer on the board. */
 	guessCount = 0;
-	#usedWords = new Set();
+	/** Every guess in this game, including those that are no longer on the board. */
+	#guessedWords = new Set();
+	/** The words that were replaced by an obscure word, which the player was told about. */
+	#replacedWords = new Set();
 	#chooseWord;
 
 	/** @param chooseWord picks each word from the ones that are allowed. */
@@ -97,7 +100,7 @@ class Game {
 		return this.guesses.map(guess => score(guess, this.word));
 	}
 
-	/** Add a guess to the board. The caller has to check that it's a word. */
+	/** Add a guess to the board. The caller has to check that it's a word that wasn't already guessed. */
 	guess(guess) {
 		if (this.status !== 'playing' || guess.length !== WORD_LENGTH)
 			throw new Error(`can't guess ${guess} when ${this.status}`);
@@ -107,6 +110,7 @@ class Game {
 			this.word = guess;
 		}
 		this.guesses.push(guess);
+		this.#guessedWords.add(guess);
 		this.guessCount++;
 		if (guess === this.word) {
 			this.solvedWords.push(guess);
@@ -129,10 +133,8 @@ class Game {
 	rollOver() {
 		if (this.status !== 'solved')
 			throw new Error(`can't roll over when ${this.status}`);
-		this.#usedWords.add(this.word);
-		// the player was just told this word
 		if (this.replacedWord)
-			this.#usedWords.add(this.replacedWord);
+			this.#replacedWords.add(this.replacedWord);
 		this.guesses.pop();
 		// the first guess on an empty board might be right, and then this does nothing
 		this.guesses.shift();
@@ -141,10 +143,19 @@ class Game {
 		this.#pickWord();
 	}
 
-	/** Pick a word that wasn't solved already and isn't on the board. */
+	/** Pick a word that the player can still guess. */
 	#pickWord() {
-		this.word = this.#chooseWord(
-			ANSWERS.filter(word => !this.#usedWords.has(word) && !this.guesses.includes(word)));
+		this.word = this.#chooseWord(ANSWERS.filter(word => !this.#isUsed(word)));
+	}
+
+	/** Whether the player already guessed a word in this game, so they can't guess it again. */
+	isGuessed(word) {
+		return this.#guessedWords.has(word);
+	}
+
+	/** Whether the player already guessed or was told a word in this game, so it can't be the answer. */
+	#isUsed(word) {
+		return this.isGuessed(word) || this.#replacedWords.has(word);
 	}
 
 	/** Whether a word fits every guess on the board. */
@@ -154,7 +165,7 @@ class Game {
 
 	/** Every word that could be the current answer, judging by the guesses on the board. */
 	getPossibleWords() {
-		return ANSWERS.filter(word => !this.#usedWords.has(word) && this.fitsClues(word));
+		return ANSWERS.filter(word => !this.#isUsed(word) && this.fitsClues(word));
 	}
 
 	/** The best mark for each letter used on the board. */
@@ -270,7 +281,7 @@ const Hints = {
 		const lastGuess = game.emptyRowCount === 1;
 		const narrow = lastGuess || possibleWords.length < Hints.MIN_RANDOM_WORDS;
 		const [a, b, c] = narrow ? Hints.getNarrowingWords(game, possibleWords)
-			: Hints.shuffle(possibleWords.filter(word => word !== game.word && !game.guesses.includes(word)));
+			: Hints.shuffle(possibleWords.filter(word => word !== game.word));
 		// on the last guess, guessing one of these would lose the game
 		const introduction = lastGuess ? 'Think about the letters in'
 			: narrow ? 'To narrow it down, try' : 'If I were you, I might try guessing';
@@ -283,10 +294,10 @@ const Hints = {
 	 */
 	getNarrowingWords(game, possibleWords) {
 		// if a possible word were suggested, the player could tell the answer is one of the others
-		const excluded = new Set([...possibleWords, ...game.guesses, game.word]);
+		const excluded = new Set([...possibleWords, game.word]);
 		const clues = new Clues(game);
 		// words that are equally good stay in random order
-		return Hints.shuffle(ANSWERS.filter(word => !excluded.has(word)))
+		return Hints.shuffle(ANSWERS.filter(word => !excluded.has(word) && !game.isGuessed(word)))
 			.map(word => ({
 				word,
 				remaining: Hints.countRemaining(word, possibleWords),

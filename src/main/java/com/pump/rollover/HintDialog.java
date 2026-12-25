@@ -214,7 +214,7 @@ class HintDialog extends JComponent {
 		boolean narrow = isNarrowing(game, possibleWords);
 		List<String> words = new ArrayList<>(narrow ? WordList.getAnswers() : possibleWords);
 		words.remove(game.getWord());
-		words.removeAll(game.getGuesses());
+		words.removeIf(game::isGuessed);
 		// if these were suggested, the player could tell the answer is one of the others
 		if (narrow)
 			words.removeAll(possibleWords);

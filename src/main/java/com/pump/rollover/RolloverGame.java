@@ -47,7 +47,10 @@ public class RolloverGame {
 	private final Random random;
 	private final List<String> guesses = new ArrayList<>();
 	private final List<String> solvedWords = new ArrayList<>();
-	private final Set<String> usedWords = new HashSet<>();
+	/** Every guess in this game, including those that are no longer on the board. */
+	private final Set<String> guessedWords = new HashSet<>();
+	/** The words that were replaced by an obscure word, which the player was told about. */
+	private final Set<String> replacedWords = new HashSet<>();
 	private String word;
 	/** The word that the last guess was accepted instead of, or null. */
 	private String replacedWord;
@@ -108,7 +111,7 @@ public class RolloverGame {
 
 	/**
 	 * Add a guess to the board. The caller is responsible for checking that it's
-	 * in the {@link WordList}.
+	 * in the {@link WordList}, and that it wasn't already guessed.
 	 */
 	public Status guess(String guess) {
 		if (status != Status.PLAYING)
@@ -121,6 +124,7 @@ public class RolloverGame {
 			word = guess;
 		}
 		guesses.add(guess);
+		guessedWords.add(guess);
 		guessCount++;
 		if (guess.equals(word)) {
 			solvedWords.add(word);
@@ -146,10 +150,8 @@ public class RolloverGame {
 	public void rollOver() {
 		if (status != Status.SOLVED)
 			throw new IllegalStateException("status: " + status);
-		usedWords.add(word);
-		// the player was just told this word
 		if (replacedWord != null)
-			usedWords.add(replacedWord);
+			replacedWords.add(replacedWord);
 		guesses.removeLast();
 		// the first guess on an empty board might be right, and then there isn't another one
 		if (!guesses.isEmpty())
@@ -159,17 +161,21 @@ public class RolloverGame {
 		pickWord();
 	}
 
-	/** Pick a random word that wasn't solved already and isn't on the board. */
+	/** Pick a random word that the player can still guess. */
 	private void pickWord() {
 		List<String> words = new ArrayList<>(WordList.getAnswers());
-		words.removeAll(usedWords);
-		words.removeAll(guesses);
+		words.removeIf(this::isUsed);
 		word = words.get(random.nextInt(words.size()));
 	}
 
-	/** Whether a word was already solved in this game, so it can't be the answer again. */
+	/** Whether the player already guessed a word in this game, so they can't guess it again. */
+	public boolean isGuessed(String word) {
+		return guessedWords.contains(word);
+	}
+
+	/** Whether the player already guessed or was told a word in this game, so it can't be the answer. */
 	boolean isUsed(String word) {
-		return usedWords.contains(word);
+		return isGuessed(word) || replacedWords.contains(word);
 	}
 
 	/** Return the colors of each guess on the board. */

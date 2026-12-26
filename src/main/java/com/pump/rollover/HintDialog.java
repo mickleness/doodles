@@ -23,6 +23,8 @@ import java.util.stream.IntStream;
 import javax.swing.JComponent;
 import javax.swing.Timer;
 
+import com.pump.words.WordList;
+
 /**
  * A pretend dialog that gives a hint. It slides in from
  * the right, and when it's dismissed it slides away to the left.
@@ -184,7 +186,7 @@ class HintDialog extends JComponent {
 
 	/** Suggest a few words, but never the answer. */
 	static String createHint(RolloverGame game, Random random) {
-		List<String> possibleWords = WordList.getPossibleWords(game);
+		List<String> possibleWords = game.getPossibleWords();
 		String introduction;
 		if (isLastGuess(game))
 			// guessing one of these would lose the game

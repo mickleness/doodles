@@ -2,6 +2,7 @@ package com.pump.rollover;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.Taskbar;
 import java.awt.image.BaseMultiResolutionImage;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -11,30 +12,45 @@ import java.net.URL;
 import javax.imageio.ImageIO;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import javax.swing.JFrame;
 
-/** The game's logo, which is tiles that say "ROLL OVER". */
-class Logo {
+/** Reads a game's logo. Rollover's is tiles that say "ROLL OVER". */
+public class Logo {
 	private Logo() {
 	}
 
 	/** Create the logo with a transparent background. This is sharp on high resolution screens. */
 	static Icon createIcon(int width) {
-		return createIcon("icon.png", width);
+		return createIcon(Logo.class, "icon.png", width);
 	}
 
 	/** Create a version of the logo with all of its tiles in one straight line. */
 	static Icon createWordmark(int width) {
-		return createIcon("wordmark.png", width);
+		return createIcon(Logo.class, "wordmark.png", width);
 	}
 
-	private static Icon createIcon(String resource, int width) {
-		BufferedImage image = read(resource);
+	/**
+	 * Create an icon that's sharp on high resolution screens.
+	 *
+	 * @param owner the class that the picture is next to.
+	 */
+	public static Icon createIcon(Class<?> owner, String resource, int width) {
+		BufferedImage image = read(owner, resource);
 		return new ImageIcon(new BaseMultiResolutionImage(resize(image, width), resize(image, 2 * width)));
 	}
 
-	/** Return the logo on a black tile that's shaped like the icons in the Mac's Dock. */
-	static Image getAppIcon() {
-		return read("dock-icon.png");
+	/**
+	 * Use a game's icon in the Dock or the taskbar. This is the logo on a black tile that's
+	 * shaped like the icons in the Mac's Dock.
+	 *
+	 * @param owner the class that "dock-icon.png" is next to.
+	 */
+	public static void showAppIcon(JFrame frame, Class<?> owner) {
+		Image icon = read(owner, "dock-icon.png");
+		frame.setIconImage(icon);
+		// on Mac: windows don't have icons, so this sets the one in the Dock
+		if (Taskbar.isTaskbarSupported() && Taskbar.getTaskbar().isSupported(Taskbar.Feature.ICON_IMAGE))
+			Taskbar.getTaskbar().setIconImage(icon);
 	}
 
 	private static BufferedImage resize(BufferedImage image, int width) {
@@ -47,8 +63,8 @@ class Logo {
 		return result;
 	}
 
-	private static BufferedImage read(String resource) {
-		URL url = Logo.class.getResource(resource);
+	private static BufferedImage read(Class<?> owner, String resource) {
+		URL url = owner.getResource(resource);
 		if (url == null)
 			throw new IllegalStateException("missing resource: " + resource);
 		try {

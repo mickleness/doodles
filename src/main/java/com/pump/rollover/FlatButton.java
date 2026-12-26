@@ -10,10 +10,10 @@ import java.awt.geom.RoundRectangle2D;
 import javax.swing.JButton;
 
 /** A button that looks like the keys of the on-screen keyboard. */
-class FlatButton extends JButton {
+public class FlatButton extends JButton {
 	private static final long serialVersionUID = 1L;
 
-	FlatButton(String text, int fontSize, int width, int height) {
+	public FlatButton(String text, int fontSize, int width, int height) {
 		super(text);
 		setFont(Theme.displayFont(fontSize));
 		setBackground(Theme.KEY);

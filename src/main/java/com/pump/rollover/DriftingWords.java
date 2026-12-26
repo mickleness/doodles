@@ -13,6 +13,8 @@ import java.util.Deque;
 import java.util.List;
 import java.util.Random;
 
+import com.pump.words.WordList;
+
 /**
  * A slanted background of random words. Every other row drifts to the right, and the
  * rows between them drift to the left.

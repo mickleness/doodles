@@ -43,10 +43,11 @@ fi
 BUILD=$(mktemp -d)
 trap 'rm -rf "$BUILD"' EXIT
 mkdir "$BUILD/classes"
-javac --release $JAVA_RELEASE -encoding UTF-8 -d "$BUILD/classes" "$SOURCES"/*.java
+javac --release $JAVA_RELEASE -encoding UTF-8 -d "$BUILD/classes" "$SOURCES"/*.java \
+	src/main/java/$WORDS/WordList.java
 cp -R "$RESOURCES"/. "$BUILD/classes/$PACKAGE/"
 mkdir -p "$BUILD/classes/$WORDS"
-cp src/main/resources/$WORDS/enable1_{answers_,}5_letter_words.txt "$BUILD/classes/$WORDS/"
+cp src/main/resources/$WORDS/{answers,enable1_5_letter_words}.txt "$BUILD/classes/$WORDS/"
 find "$BUILD/classes" -name .DS_Store -delete
 
 printf 'Implementation-Title: Rollover\nImplementation-Version: %s\n' "$VERSION" > "$BUILD/manifest.txt"

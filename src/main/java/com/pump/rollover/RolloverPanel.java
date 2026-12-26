@@ -25,6 +25,8 @@ import javax.swing.JPanel;
 import javax.swing.JRootPane;
 import javax.swing.SwingUtilities;
 
+import com.pump.words.WordList;
+
 /**
  * The progress, the board and a keyboard, from top to bottom. This handles input and
  * decides which animation plays when.
@@ -187,7 +189,6 @@ public class RolloverPanel extends JPanel {
 		showRound();
 		updateStatus();
 		requestFocusInWindow();
-		printAnswer();
 	}
 
 	/** Update everything outside the board that depends on the round. */
@@ -203,16 +204,11 @@ public class RolloverPanel extends JPanel {
 	private void showPossibleAnswers() {
 		String text = " ";
 		if (game.getStatus() == RolloverGame.Status.PLAYING) {
-			int count = WordList.getPossibleWords(game).size();
+			int count = game.getPossibleWords().size();
 			if (count < MAX_POSSIBLE_ANSWERS)
 				text = "Possible Answers: " + count;
 		}
 		possibleAnswers.setText(text);
-	}
-
-	/** For testing: remove this to play without spoilers. */
-	private void printAnswer() {
-		System.out.println("Round " + (game.getRound() + 1) + ": " + game.getWord());
 	}
 
 	Action getHintAction() {
@@ -293,7 +289,6 @@ public class RolloverPanel extends JPanel {
 
 	private void rollOver() {
 		game.rollOver();
-		printAnswer();
 		board.playRecolor(() -> {
 			showRound();
 			message.setText(" ");

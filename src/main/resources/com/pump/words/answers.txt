@@ -1,5 +1,4 @@
-# This is a subset of enable1_5_letter_words.txt which the author thinks are suitable word choices for word puzzles. This list is public domain. General criteria for "suitable" are (in the authors personal judgment): words that most well-read adults should know, that are not inappropriate subject matter for children, and that are not simple conjugations of other words.
-aback
+# This is a list of 5-letter words which the author thinks are suitable word choices for word puzzle answers. This list is public domain. General criteria for "suitable" are (in the authors personal judgment): words that most well-read adults should know, that are not inappropriate subject matter for children, and that are not trivial conjugations of other words. The vast majority of this list came from manually reviewing `enable1_5_letter_words.txt`, but some were added after researching more modern dictionary additions (like email, inbox, judgy, phish, etc.)
 abash
 abate
 abbey
@@ -13,7 +12,6 @@ above
 abuse
 abuzz
 abyss
-achoo
 acorn
 acrid
 actor
@@ -40,10 +38,10 @@ agate
 agave
 agent
 agile
+aging
 agony
 agree
 ahead
-ahold
 aioli
 aisle
 alarm
@@ -74,9 +72,7 @@ amaze
 amber
 amble
 amend
-amino
 amiss
-amole
 among
 ample
 amply
@@ -91,6 +87,7 @@ ankle
 annex
 annoy
 annul
+antic
 antsy
 anvil
 aorta
@@ -112,6 +109,8 @@ array
 arrow
 arson
 artsy
+ashen
+aside
 askew
 aspen
 asset
@@ -123,11 +122,7 @@ attic
 audio
 audit
 auger
-aught
-augur
 avail
-avant
-avast
 avert
 avian
 avoid
@@ -147,13 +142,13 @@ badly
 bagel
 baggy
 baker
+balmy
 balsa
 banal
 bandy
 banjo
 barge
 baron
-baser
 basic
 basil
 basin
@@ -163,7 +158,6 @@ bathe
 baton
 batty
 baulk
-bawdy
 bayou
 beach
 beady
@@ -187,7 +181,6 @@ berry
 berth
 beset
 bevel
-bible
 bidet
 bigot
 biker
@@ -199,7 +192,6 @@ birch
 birth
 bison
 biter
-bitsy
 black
 blade
 blame
@@ -238,7 +230,9 @@ bongo
 bonus
 boost
 booth
+booty
 booze
+borax
 bossy
 botch
 bough
@@ -256,7 +250,6 @@ brave
 bravo
 brawl
 brawn
-braze
 bread
 break
 breed
@@ -281,6 +274,7 @@ broth
 brown
 brunt
 brush
+brute
 buddy
 budge
 buggy
@@ -290,31 +284,30 @@ built
 bulge
 bulky
 bully
+bumpy
 bunch
 bunny
 burly
 burnt
+burst
 bushy
 butch
+butte
 buyer
 bylaw
 byway
 cabal
-cabby
 cabin
 cable
 cacao
 cache
 cacti
-caddy
 cadet
 cadre
 cagey
-cakey
 calve
 camel
 cameo
-campy
 canal
 candy
 canny
@@ -369,7 +362,6 @@ chime
 chimp
 chirp
 chive
-chock
 choir
 choke
 chomp
@@ -470,6 +462,7 @@ crepe
 crept
 crest
 crick
+cried
 crime
 crimp
 crisp
@@ -491,7 +484,6 @@ crypt
 cubby
 cubic
 cumin
-cupid
 curio
 curly
 curry
@@ -515,16 +507,15 @@ dated
 datum
 daunt
 dealt
-deary
 death
 debit
 debug
 debut
-decaf
 decal
 decay
 decor
 decoy
+decry
 defer
 deify
 deign
@@ -545,11 +536,10 @@ devil
 diary
 dicey
 digit
-dilly
 dimly
 diner
+dingo
 dingy
-dinky
 dirge
 dirty
 disco
@@ -565,6 +555,7 @@ dodgy
 doggy
 dogma
 doily
+doing
 dolly
 donor
 donut
@@ -573,9 +564,9 @@ dotty
 doubt
 dough
 douse
+dowel
 downy
 dowry
-dowse
 dozen
 draft
 drain
@@ -607,11 +598,13 @@ dully
 dummy
 dumpy
 dunce
+dusky
 dusty
 duvet
 dwarf
 dweeb
 dwell
+dying
 eager
 eagle
 early
@@ -632,8 +625,12 @@ elect
 elegy
 elite
 elope
+elude
+ebook
+email
 embed
 ember
+emoji
 empty
 enact
 endow
@@ -641,6 +638,7 @@ enema
 enemy
 enjoy
 ennui
+ensue
 enter
 entry
 envoy
@@ -715,7 +713,6 @@ finer
 first
 fishy
 fitly
-fiver
 fixer
 fizzy
 fjord
@@ -745,6 +742,7 @@ flora
 floss
 flour
 flout
+flown
 fluff
 fluid
 fluke
@@ -780,6 +778,7 @@ freed
 freer
 fresh
 friar
+fried
 frill
 frisk
 frizz
@@ -789,6 +788,7 @@ front
 frost
 froth
 frown
+froyo
 froze
 fruit
 fryer
@@ -804,9 +804,11 @@ fussy
 fuzzy
 gable
 gaffe
+gaily
 gamer
 gamey
 gamma
+gamut
 gassy
 gator
 gaudy
@@ -815,7 +817,6 @@ gaunt
 gauze
 gavel
 gawky
-gayly
 gecko
 geeky
 geese
@@ -829,6 +830,7 @@ giddy
 girly
 girth
 given
+giver
 gizmo
 glade
 gland
@@ -838,6 +840,7 @@ glaze
 gleam
 glean
 glide
+glint
 glitz
 gloat
 globe
@@ -847,13 +850,17 @@ gloss
 glove
 glyph
 gnarl
+gnash
 gnome
 godly
+going
 golly
+goner
 gooey
 goofy
 goose
 gorge
+gouge
 gourd
 grace
 grade
@@ -872,7 +879,6 @@ gravy
 graze
 great
 greed
-greek
 green
 greet
 grief
@@ -907,6 +913,7 @@ guile
 guilt
 guise
 gulag
+gulch
 gully
 gumbo
 gummy
@@ -940,6 +947,7 @@ heady
 heard
 heart
 heath
+heave
 heavy
 hedge
 hefty
@@ -952,7 +960,6 @@ hertz
 hilly
 hinge
 hippo
-hippy
 hissy
 hitch
 hoard
@@ -960,8 +967,10 @@ hobby
 hoist
 hokey
 holly
+honey
 honor
 hoody
+horde
 horse
 hotel
 hotly
@@ -971,7 +980,6 @@ hovel
 hover
 howdy
 hubby
-hulky
 human
 humid
 humor
@@ -986,18 +994,22 @@ hyper
 ichor
 icier
 icily
+icing
 ideal
 idiom
 idiot
 igloo
 image
+imbue
 imply
 inane
+inbox
 incur
 index
 inept
 inert
 infer
+ingot
 inlay
 inlet
 inner
@@ -1006,6 +1018,7 @@ inset
 intro
 irate
 irony
+islet
 issue
 itchy
 ivory
@@ -1017,13 +1030,14 @@ jetty
 jewel
 jiffy
 jihad
-jingo
 joint
 joist
+joker
 jolly
 joule
 joust
 judge
+judgy
 juice
 juicy
 jumbo
@@ -1032,6 +1046,7 @@ juror
 karma
 kayak
 kazoo
+kebab
 khaki
 kiddo
 kiddy
@@ -1043,7 +1058,6 @@ knave
 knead
 kneed
 kneel
-knees
 knell
 knife
 knock
@@ -1057,15 +1071,18 @@ kudzu
 label
 labor
 laden
+ladle
 lance
 lanky
 lapel
 lapse
+large
 larva
 laser
 lasso
 latch
 later
+lathe
 latte
 laugh
 layer
@@ -1084,10 +1101,10 @@ legal
 legit
 lemon
 lemur
+leper
 level
 lever
 libel
-libra
 liege
 lifer
 light
@@ -1099,6 +1116,7 @@ linen
 liner
 lingo
 lipid
+lithe
 liven
 liver
 livid
@@ -1133,6 +1151,7 @@ lunch
 lunge
 lurch
 lurid
+lying
 lymph
 lyric
 macaw
@@ -1145,10 +1164,9 @@ magic
 magma
 maize
 major
-malty
+maker
 mamba
 mambo
-mamma
 mange
 mango
 mangy
@@ -1171,7 +1189,6 @@ mayor
 mealy
 meant
 meaty
-mecca
 medal
 media
 medic
@@ -1191,10 +1208,12 @@ might
 milky
 mimic
 mince
+miner
 minor
 minty
 minus
 mirth
+miser
 misty
 mocha
 modal
@@ -1206,9 +1225,9 @@ molar
 moldy
 mommy
 money
+month
 moody
 moose
-mopey
 moral
 moray
 moron
@@ -1225,7 +1244,9 @@ mourn
 mouse
 mousy
 mouth
+mover
 movie
+mower
 moxie
 mucus
 muddy
@@ -1273,6 +1294,7 @@ noose
 north
 nosey
 notch
+noted
 novel
 nudge
 nurse
@@ -1289,7 +1311,6 @@ octet
 oddly
 offer
 often
-olden
 older
 oldie
 olive
@@ -1342,7 +1363,6 @@ payee
 payer
 peace
 peach
-peaky
 pearl
 pecan
 pedal
@@ -1357,10 +1377,10 @@ peril
 perky
 pesky
 pesto
-pesty
 petal
 petty
 phase
+phish
 phone
 phony
 photo
@@ -1374,6 +1394,7 @@ pinch
 pinky
 pinto
 pious
+piper
 pique
 pitch
 pithy
@@ -1390,6 +1411,7 @@ plant
 plate
 plaza
 plead
+pleat
 plied
 pluck
 plumb
@@ -1400,6 +1422,7 @@ plush
 poach
 point
 poise
+poker
 polar
 polio
 polka
@@ -1420,6 +1443,7 @@ press
 price
 prick
 pride
+pried
 prime
 primp
 print
@@ -1466,6 +1490,7 @@ queen
 queer
 quell
 query
+queso
 quest
 queue
 quick
@@ -1476,9 +1501,9 @@ quirk
 quite
 quota
 quote
-quoth
 rabbi
 rabid
+racer
 radar
 radio
 rainy
@@ -1547,7 +1572,6 @@ robot
 rocky
 rodeo
 rogue
-romeo
 roomy
 roost
 rotor
@@ -1560,12 +1584,12 @@ rover
 rowdy
 royal
 rugby
+ruler
 rumor
 runny
 rural
 rusty
 saber
-sable
 sadly
 safer
 saggy
@@ -1587,7 +1611,6 @@ sauna
 saute
 saver
 savor
-savoy
 savvy
 scald
 scale
@@ -1612,7 +1635,6 @@ scout
 scowl
 scram
 scrap
-scree
 screw
 scrub
 scuba
@@ -1636,7 +1658,9 @@ shaft
 shake
 shaky
 shale
+shall
 shame
+shank
 shape
 shard
 share
@@ -1651,6 +1675,7 @@ sheer
 sheet
 shelf
 shell
+shied
 shift
 shill
 shine
@@ -1662,6 +1687,7 @@ shone
 shook
 shoot
 shore
+shorn
 short
 shout
 shove
@@ -1693,14 +1719,17 @@ sitar
 sixth
 sixty
 skate
+skier
 skiff
 skill
 skimp
 skirt
+skulk
 skull
 skunk
 slack
 slain
+slang
 slant
 slash
 slate
@@ -1716,7 +1745,6 @@ slime
 slimy
 sling
 slink
-sloop
 slope
 slosh
 sloth
@@ -1748,6 +1776,7 @@ snare
 snark
 snarl
 sneak
+sneer
 snide
 sniff
 snipe
@@ -1771,8 +1800,8 @@ sooty
 sorry
 sound
 soupy
+south
 space
-spacy
 spade
 spank
 spare
@@ -1789,6 +1818,7 @@ spend
 spent
 spice
 spicy
+spied
 spike
 spiky
 spill
@@ -1831,7 +1861,6 @@ stark
 start
 stash
 state
-stave
 stead
 steak
 steal
@@ -1882,6 +1911,7 @@ suave
 suede
 sugar
 suite
+sulky
 sully
 sunny
 super
@@ -1889,8 +1919,8 @@ surge
 surly
 sushi
 swamp
-swank
 swarm
+swath
 swear
 sweat
 sweep
@@ -1911,6 +1941,7 @@ swore
 sworn
 swung
 synth
+syrup
 tabby
 table
 taboo
@@ -1934,6 +1965,7 @@ taupe
 teach
 teary
 tease
+teddy
 teeny
 teeth
 tempo
@@ -1945,6 +1977,7 @@ tenth
 tepid
 terse
 testy
+thank
 theft
 their
 theme
@@ -2015,13 +2048,16 @@ trend
 trial
 tribe
 trick
+tried
 trill
 troll
 troop
 trope
 trout
 trove
+truce
 truck
+truly
 trump
 trunk
 trust
@@ -2046,7 +2082,6 @@ twist
 udder
 ulcer
 ultra
-unarm
 unbox
 uncle
 uncut
@@ -2085,7 +2120,6 @@ vapid
 vapor
 vault
 vegan
-veiny
 venom
 venue
 verge
@@ -2107,6 +2141,7 @@ vital
 vivid
 vixen
 vizor
+vocab
 vocal
 vodka
 vogue
@@ -2126,17 +2161,16 @@ waist
 waive
 waken
 waltz
-waspy
 waste
 watch
 water
+waver
 weary
 weave
 wedge
 weedy
 weigh
 weird
-wench
 whack
 whale
 wharf
@@ -2144,12 +2178,13 @@ wheat
 wheel
 where
 which
+whiff
 while
 whine
 whiny
 whirl
+whisk
 white
-whizz
 whole
 whoop
 whose
@@ -2185,7 +2220,6 @@ wreck
 wring
 wrist
 write
-writs
 wrong
 wrote
 wrung

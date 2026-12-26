@@ -2,25 +2,18 @@ package com.pump.rollover;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
-import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.GraphicsEnvironment;
-import java.awt.Image;
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.awt.Taskbar;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.io.IOException;
-import java.net.URI;
 import java.util.List;
 import java.util.Random;
 
 import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JEditorPane;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
@@ -33,7 +26,6 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import javax.swing.UIManager;
-import javax.swing.event.HyperlinkEvent;
 
 /**
  * A Wordle variation that goes on until the board fills up. See
@@ -69,14 +61,6 @@ public class RolloverApp extends JFrame {
 	/** Wide enough for each bullet to fit on one line. */
 	private static final int RULES_WIDTH = 555;
 	private static final int RULES_LOGO_WIDTH = 395;
-	private static final int ABOUT_LOGO_WIDTH = 220;
-	private static final int ABOUT_FONT_SIZE = 18;
-	private static final String ABOUT = """
-			<html><body style="text-align: center">
-			<p>Version %s</p>
-			<p>Vibe coded by Claude.<br>Designed by <a href="mailto:jeremy.wood@mac.com">Jeremy Wood</a>.</p>
-			</body></html>
-			""".formatted(VERSION);
 
 	public static void main(String[] args) {
 		// on Mac: these have to be set before any UI is created
@@ -101,8 +85,6 @@ public class RolloverApp extends JFrame {
 	private final StartPanel startPanel = new StartPanel(this::startNewGame);
 	private final GameOverPanel gameOverPanel = new GameOverPanel(this::startNewGame);
 	private final Timer gameOverTimer = new Timer(GAME_OVER_DELAY, e -> showGameOver());
-	/** The About dialog, or null if it isn't open. */
-	private JDialog aboutDialog;
 
 	public RolloverApp() {
 		super("Rollover " + VERSION);
@@ -111,7 +93,7 @@ public class RolloverApp extends JFrame {
 		screens.add(panel, "game");
 		screens.add(gameOverPanel, "game over");
 		setContentPane(screens);
-		showAppIcon();
+		Logo.showAppIcon(this, Logo.class);
 		setJMenuBar(createMenuBar());
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setUndecorated(true);
@@ -122,15 +104,6 @@ public class RolloverApp extends JFrame {
 		setMinimumSize(new Dimension(420, 560));
 		setLocationRelativeTo(null);
 		showScreen(startPanel, "start", startPanel.getStartButton());
-	}
-
-	/** Use the game's icon in the Dock or the taskbar. */
-	private void showAppIcon() {
-		Image icon = Logo.getAppIcon();
-		setIconImage(icon);
-		// on Mac: windows don't have icons, so this sets the one in the Dock
-		if (Taskbar.isTaskbarSupported() && Taskbar.getTaskbar().isSupported(Taskbar.Feature.ICON_IMAGE))
-			Taskbar.getTaskbar().setIconImage(icon);
 	}
 
 	/**
@@ -184,14 +157,7 @@ public class RolloverApp extends JFrame {
 				JOptionPane.PLAIN_MESSAGE));
 		menu.add(rules);
 
-		if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.APP_ABOUT)) {
-			// on Mac: use the About item in the application menu
-			Desktop.getDesktop().setAboutHandler(e -> showAbout());
-		} else {
-			JMenuItem about = new JMenuItem("About Rollover");
-			about.addActionListener(e -> showAbout());
-			menu.add(about);
-		}
+		new AboutDialog(this, "Rollover", VERSION, Logo.createIcon(AboutDialog.LOGO_WIDTH)).install(menu);
 
 		if (!System.getProperty("os.name").startsWith("Mac")) {
 			// there's no close button, and only Macs have Quit in the application menu
@@ -228,56 +194,6 @@ public class RolloverApp extends JFrame {
 		text.setSize(RULES_WIDTH, Short.MAX_VALUE);
 		text.setPreferredSize(text.getPreferredSize());
 		return text;
-	}
-
-	private void showAbout() {
-		// the application menu may still work while the dialog is open
-		if (aboutDialog != null) {
-			aboutDialog.toFront();
-			return;
-		}
-		JOptionPane pane = createAboutPane();
-		aboutDialog = pane.createDialog(this, "About Rollover");
-		aboutDialog.setVisible(true);
-		aboutDialog.dispose();
-		aboutDialog = null;
-	}
-
-	static JOptionPane createAboutPane() {
-		JButton ok = new JButton("OK");
-		ok.setFont(Theme.textFont(ABOUT_FONT_SIZE));
-		JPanel message = new JPanel(new BorderLayout());
-		message.setOpaque(false);
-		message.add(new JLabel(Logo.createIcon(ABOUT_LOGO_WIDTH)), BorderLayout.NORTH);
-		message.add(createAboutText(), BorderLayout.CENTER);
-		JOptionPane pane = new JOptionPane(message, JOptionPane.PLAIN_MESSAGE, JOptionPane.DEFAULT_OPTION,
-				null, new Object[] { ok }, ok);
-		ok.addActionListener(e -> pane.setValue(ok));
-		return pane;
-	}
-
-	/** Create the credits. */
-	static JEditorPane createAboutText() {
-		JEditorPane text = new JEditorPane("text/html", ABOUT);
-		text.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
-		text.setFont(Theme.textFont(ABOUT_FONT_SIZE));
-		text.setEditable(false);
-		text.setOpaque(false);
-		text.addHyperlinkListener(e -> {
-			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED)
-				composeEmail(e.getDescription());
-		});
-		return text;
-	}
-
-	/** Start a new message in the user's email app. */
-	private static void composeEmail(String mailto) {
-		try {
-			Desktop.getDesktop().mail(URI.create(mailto));
-		} catch (IOException | UnsupportedOperationException e) {
-			// there's no email app
-			Toolkit.getDefaultToolkit().beep();
-		}
 	}
 
 	/** Go to the next screen after a moment. */

@@ -54,7 +54,7 @@ write_words() {
 }
 {
 	echo "// build-web.sh makes this file from $WORDS"
-	write_words ANSWERS enable1_answers_5_letter_words.txt
+	write_words ANSWERS answers.txt
 	write_words GUESSES enable1_5_letter_words.txt
 } > "$BUILD/web/words.js"
 

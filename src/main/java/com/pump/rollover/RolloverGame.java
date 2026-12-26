@@ -10,6 +10,8 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
+import com.pump.words.WordList;
+
 /**
  * The (UI-independent) state of a game of Rollover.
  * <p>
@@ -140,7 +142,7 @@ public class RolloverGame {
 	 */
 	private boolean canReplaceWord(String guess) {
 		return getEmptyRowCount() <= LENIENT_ROWS && WordList.isGuessOnly(guess) && fitsClues(guess)
-				&& WordList.getPossibleWords(this).size() == 1;
+				&& getPossibleWords().size() == 1;
 	}
 
 	/**
@@ -194,6 +196,14 @@ public class RolloverGame {
 				return false;
 		}
 		return true;
+	}
+
+	/**
+	 * Return every word that could be the current answer, judging by the guesses on
+	 * the board. A game doesn't ask for the same word twice.
+	 */
+	public List<String> getPossibleWords() {
+		return WordList.getAnswers().stream().filter(word -> fitsClues(word) && !isUsed(word)).toList();
 	}
 
 	/**

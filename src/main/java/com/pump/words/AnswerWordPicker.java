@@ -19,7 +19,7 @@ import java.util.prefs.Preferences;
 /**
  * This shows every word in "enable1_5_letter_words.txt" one at a time. Press "j" to mark
  * the current word as an answer, or press "f" to mark it as not an answer. Either key then moves to
- * the next word. Answers are stored in "enable1_answers_5_letter_words.txt".
+ * the next word. Answers are stored in "answers.txt".
  * <p>
  * Press the left/right arrow keys to move through the list without changing anything. You can
  * use "j" and "f" to reassign any word you go back to.
@@ -32,7 +32,7 @@ import java.util.prefs.Preferences;
  */
 public class AnswerWordPicker extends JPanel {
     private static final String ALL_WORDS_FILENAME = "enable1_5_letter_words.txt";
-    private static final String ANSWERS_FILENAME = "enable1_answers_5_letter_words.txt";
+    private static final String ANSWERS_FILENAME = "answers.txt";
 
     /** The index (ignoring comments) of the current word. This equals the word count when finished. */
     private static final String PREF_WORD_INDEX = "wordIndex";

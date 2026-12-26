@@ -19,14 +19,14 @@ import java.text.AttributedString;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/** Colors and painting shared by the board, the keyboard and the progress pie. */
-final class Theme {
-	static final Color BACKGROUND = new Color(0x121213);
-	static final Color TEXT = Color.white;
-	static final Color DIM_TEXT = new Color(0x9A9A9C);
-	static final Color EMPTY_BORDER = new Color(0x3A3A3C);
+/** Colors, fonts and painting shared by every part of Rollover, and by other games. */
+public final class Theme {
+	public static final Color BACKGROUND = new Color(0x121213);
+	public static final Color TEXT = Color.white;
+	public static final Color DIM_TEXT = new Color(0x9A9A9C);
+	public static final Color EMPTY_BORDER = new Color(0x3A3A3C);
 	static final Color TYPED_BORDER = new Color(0x7A7A7D);
-	static final Color KEY = new Color(0x818384);
+	public static final Color KEY = new Color(0x818384);
 	/** The background of letters that aren't in the word. */
 	static final Color ABSENT = new Color(0x3A3A3C);
 
@@ -58,12 +58,12 @@ final class Theme {
 	}
 
 	/** Return the color for letters that are in the word. The first round is 0. */
-	static Color getRoundColor(int round) {
+	public static Color getRoundColor(int round) {
 		return ROUND_COLORS.get((round + 1) % ROUND_COLORS.size());
 	}
 
 	/** Return black or white, whichever has more contrast with a background. */
-	static Color getContrastingColor(Color background) {
+	public static Color getContrastingColor(Color background) {
 		double luminance = 0.2126 * toLinear(background.getRed()) + 0.7152 * toLinear(background.getGreen())
 				+ 0.0722 * toLinear(background.getBlue());
 		// these are the WCAG contrast ratios
@@ -130,7 +130,7 @@ final class Theme {
 	}
 
 	/** Return the font for the letters on the board. */
-	static Font letterFont(double size) {
+	public static Font letterFont(double size) {
 		return LETTER_FONT.deriveFont((float) size);
 	}
 
@@ -140,12 +140,12 @@ final class Theme {
 	}
 
 	/** Return the heavy font for things that should stand out, such as titles and big buttons. */
-	static Font displayFont(double size) {
+	public static Font displayFont(double size) {
 		return DISPLAY_FONT.deriveFont((float) size);
 	}
 
 	/** Return the font for ordinary text. In HTML, bold text uses Blinker Bold. */
-	static Font textFont(double size) {
+	public static Font textFont(double size) {
 		return TEXT_FONT.deriveFont((float) size);
 	}
 
@@ -170,14 +170,14 @@ final class Theme {
 		}
 	}
 
-	static void antialias(Graphics2D g) {
+	public static void antialias(Graphics2D g) {
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 		g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
 	}
 
 	/** Paint text centered in a rectangle using the current font and color. */
-	static void paintCentered(Graphics2D g, String text, Rectangle2D r) {
+	public static void paintCentered(Graphics2D g, String text, Rectangle2D r) {
 		double x = r.getCenterX() - g.getFontMetrics().getStringBounds(text, g).getWidth() / 2;
 		// center the capitals, because a font's ascent can include a lot of empty space
 		double capHeight = g.getFont().createGlyphVector(g.getFontRenderContext(), "H").getVisualBounds().getHeight();

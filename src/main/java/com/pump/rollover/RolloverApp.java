@@ -34,7 +34,7 @@ import javax.swing.UIManager;
 public class RolloverApp extends JFrame {
 	private static final long serialVersionUID = 1L;
 
-	private static final String VERSION = "0.4";
+	private static final String VERSION = "0.5";
 
 	/** The dialog wraps each paragraph. A backslash continues a paragraph on the next line of code. */
 	private static final String RULES = """
@@ -157,7 +157,8 @@ public class RolloverApp extends JFrame {
 				JOptionPane.PLAIN_MESSAGE));
 		menu.add(rules);
 
-		new AboutDialog(this, "Rollover", VERSION, Logo.createIcon(AboutDialog.LOGO_WIDTH)).install(menu);
+		GameSite.ROLLOVER.addOtherGames(menu);
+		new AboutDialog(this, GameSite.ROLLOVER, VERSION, Logo.createIcon(AboutDialog.LOGO_WIDTH)).install(menu);
 
 		if (!System.getProperty("os.name").startsWith("Mac")) {
 			// there's no close button, and only Macs have Quit in the application menu

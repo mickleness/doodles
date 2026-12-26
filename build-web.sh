@@ -3,8 +3,12 @@
 # Build the web version of Rollover: releases/<version>/web/ and
 # releases/<version>/Rollover-<version>-web.zip
 #
+# This also copies the web version to rollover/. GitHub Pages serves that folder, so its address
+# always has the latest release: https://mickleness.github.io/doodles/rollover/
+#
 # Put the contents of the folder on any web host, or upload the zip to itch.io. It also
-# works without a host: open index.html. It never contacts another site.
+# works without a host: open index.html. It never contacts another site,
+# but it has links to the other games.
 #
 # It shares its version (VERSION in RolloverApp.java), word lists, fonts and pictures with
 # the Java version.
@@ -35,6 +39,8 @@ VERSION=$(sed -n 's/.*String VERSION = "\([^"]*\)".*/\1/p' "$APP")
 [[ $VERSION =~ ^[0-9][0-9A-Za-z._-]*$ ]] || fail "couldn't read a valid VERSION from $APP"
 
 SITE=releases/$VERSION/web
+# this is part of a permanent address, so don't rename it
+LATEST=rollover
 ZIP=releases/$VERSION/Rollover-$VERSION-web.zip
 for OUTPUT in "$SITE" "$ZIP"; do
 	if [[ -e $OUTPUT && $FORCE == false ]]; then
@@ -71,4 +77,6 @@ mkdir -p "releases/$VERSION"
 rm -rf "$SITE"
 mv "$BUILD/web" "$SITE"
 mv -f "$BUILD/web.zip" "$ZIP"
-echo "Built $SITE and $ZIP"
+rm -rf "$LATEST"
+cp -R "$SITE" "$LATEST"
+echo "Built $SITE and $ZIP, and updated $LATEST/"

@@ -21,6 +21,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 import com.pump.rollover.AboutDialog;
+import com.pump.rollover.GameSite;
 import com.pump.rollover.Logo;
 
 /**
@@ -173,7 +174,8 @@ public class SparePartsApp extends JFrame {
 		gameItems.add(addItem(menu, "Show Solution", gamePanel::showSolution));
 		addItem(menu, "How to Play", () -> JOptionPane.showMessageDialog(this, RULES.strip(), "How to Play",
 				JOptionPane.PLAIN_MESSAGE));
-		new AboutDialog(this, "Spare Parts", VERSION,
+		GameSite.SPARE_PARTS.addOtherGames(menu);
+		new AboutDialog(this, GameSite.SPARE_PARTS, VERSION,
 				Logo.createIcon(SparePartsApp.class, "icon.png", AboutDialog.LOGO_WIDTH), ATTRIBUTION).install(menu);
 		JMenuBar bar = new JMenuBar();
 		bar.add(menu);

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spare Parts</title>
+<meta name="description" content="A daily word game: take one word apart, and use its letters to change three others.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121213">
+<link rel="icon" href="images/icon-64.png">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="start" class="screen" hidden>
+	<h1>Spare Parts</h1>
+	<p id="start-day"></p>
+	<p class="dim">Select a difficulty level</p>
+	<div id="levels"></div>
+	<nav>
+		<button id="today">Today</button>
+		<button id="older">Older Puzzles</button>
+	</nav>
+	<nav class="links">
+		<button data-dialog="rules">How to Play</button>
+		<button data-dialog="about">About</button>
+		<a href="https://mickleness.github.io/doodles/rollover/" target="_blank" rel="noopener">Try Rollover</a>
+	</nav>
+</main>
+
+<main id="calendar" class="screen" hidden>
+	<header>
+		<button id="previous-month" aria-label="Previous month">&lt;</button>
+		<h2 id="month"></h2>
+		<button id="next-month" aria-label="Next month">&gt;</button>
+	</header>
+	<div id="days"></div>
+	<p id="legend" class="dim"></p>
+	<button id="calendar-back">Back</button>
+</main>
+
+<main id="game" class="screen" hidden>
+	<header>
+		<h1>Spare Parts</h1>
+		<button data-dialog="menu" aria-label="Menu">☰</button>
+		<p id="subtitle" class="dim"></p>
+	</header>
+	<canvas id="board" role="img"></canvas>
+	<p id="message" role="status"></p>
+	<nav>
+		<button id="reset">Reset</button>
+		<button id="hints-button">Hints</button>
+		<button id="more" class="colored" hidden>More Puzzles</button>
+	</nav>
+	<canvas id="confetti" aria-hidden="true" hidden></canvas>
+</main>
+
+<dialog id="hints" aria-label="Hints">
+	<div>
+		<h2>Need a nudge?</h2>
+		<div id="hint-list"></div>
+		<button data-close>Back</button>
+	</div>
+</dialog>
+
+<dialog id="menu" aria-label="Menu">
+	<div>
+		<button data-close id="menu-today">Today's Puzzle</button>
+		<button data-close id="menu-older">Older Puzzles</button>
+		<button data-close id="menu-level">Change Level</button>
+		<button data-close id="show-solution">Show Solution</button>
+		<button data-dialog="rules">How to Play</button>
+		<button data-dialog="about">About</button>
+		<a class="button" href="https://mickleness.github.io/doodles/rollover/" target="_blank" rel="noopener">Try Rollover</a>
+		<button data-close>Back</button>
+	</div>
+</dialog>
+
+<dialog id="rules" aria-label="How to Play">
+	<div>
+		<p>Take one of the four words apart: drag all of its letters onto the other three, to make three new words.
+			Only one word works as the starting word.</p>
+		<ul>
+			<li>One word gets 1 letter and the other two get 2 letters each. The dots show how many each word gets.</li>
+			<li>A letter can go in any position, but it has to cover a different letter.</li>
+			<li>To take a letter back, drag it off of the words.</li>
+			<li>A word turns blue when it's a real word, but it might not be the right one.</li>
+		</ul>
+		<p>Every level has a new puzzle each day, and you can go back to play the older ones.</p>
+		<ul id="level-rules"></ul>
+		<p>You can use each hint once in each puzzle:</p>
+		<ul id="hint-rules"></ul>
+		<button data-close autofocus>OK</button>
+	</div>
+</dialog>
+
+<dialog id="about" aria-label="About Spare Parts">
+	<div>
+		<img src="images/icon.png" alt="Spare Parts" width="220">
+		<p>Version {{VERSION}}</p>
+		<p>Vibe coded by Claude.<br>Designed by <button id="email">Jeremy Wood</button>.</p>
+		<p>Also try <a href="https://mickleness.github.io/doodles/rollover/" target="_blank" rel="noopener">Rollover</a>,
+			or <a href="https://mickleness.github.io/doodles/spare-parts/Spare-Parts.jar">download Spare Parts</a> for computers with Java.</p>
+		<p>Puzzles made with the <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noopener">CMU Pronouncing Dictionary</a>.<br>
+			Copyright © 1993-2015 Carnegie Mellon University.<br><a href="cmudict-LICENSE.txt" target="_blank">License</a></p>
+		<button data-close autofocus>OK</button>
+	</div>
+</dialog>
+
+<noscript>Spare Parts needs JavaScript.</noscript>
+<script src="words.js"></script>
+<script src="theme.js"></script>
+<script src="game.js"></script>
+<script src="board.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

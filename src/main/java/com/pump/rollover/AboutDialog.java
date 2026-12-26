@@ -26,6 +26,7 @@ public class AboutDialog {
 			<html><body style="text-align: center">
 			<p>Version %s</p>
 			<p>Vibe coded by Claude.<br>Designed by <a href="mailto:jeremy.wood@mac.com">Jeremy Wood</a>.</p>
+			%s
 			</body></html>
 			""";
 
@@ -33,14 +34,21 @@ public class AboutDialog {
 	private final String appName;
 	private final String version;
 	private final Icon logo;
+	private final String attribution;
 	/** The dialog, or null if it isn't open. */
 	private JDialog dialog;
 
 	public AboutDialog(Frame owner, String appName, String version, Icon logo) {
+		this(owner, appName, version, logo, "");
+	}
+
+	/** @param attribution HTML that credits other people's work, or an empty string. */
+	public AboutDialog(Frame owner, String appName, String version, Icon logo, String attribution) {
 		this.owner = owner;
 		this.appName = appName;
 		this.version = version;
 		this.logo = logo;
+		this.attribution = attribution;
 	}
 
 	/** Let the player open this from the Mac's application menu, or from the game's menu on other computers. */
@@ -82,24 +90,27 @@ public class AboutDialog {
 
 	/** Create the credits. */
 	private JEditorPane createText() {
-		JEditorPane text = new JEditorPane("text/html", TEXT.formatted(version));
+		JEditorPane text = new JEditorPane("text/html", TEXT.formatted(version, attribution));
 		text.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
 		text.setFont(Theme.textFont(FONT_SIZE));
 		text.setEditable(false);
 		text.setOpaque(false);
 		text.addHyperlinkListener(e -> {
 			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED)
-				composeEmail(e.getDescription());
+				openLink(URI.create(e.getDescription()));
 		});
 		return text;
 	}
 
-	/** Start a new message in the user's email app. */
-	private static void composeEmail(String mailto) {
+	/** Start a new message in the user's email app, or open a page in their browser. */
+	private static void openLink(URI link) {
 		try {
-			Desktop.getDesktop().mail(URI.create(mailto));
+			if ("mailto".equals(link.getScheme()))
+				Desktop.getDesktop().mail(link);
+			else
+				Desktop.getDesktop().browse(link);
 		} catch (IOException | UnsupportedOperationException e) {
-			// there's no email app
+			// there's no app for this link
 			Toolkit.getDefaultToolkit().beep();
 		}
 	}

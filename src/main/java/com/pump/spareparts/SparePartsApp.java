@@ -32,6 +32,12 @@ public class SparePartsApp extends JFrame {
 
 	private static final String VERSION = "0.1";
 
+	/** "cmudict-LICENSE.txt" has the whole notice. */
+	private static final String ATTRIBUTION = """
+			<p>Puzzles made with the<br><a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a>.<br>
+			Copyright \u00a9 1993-2015<br>Carnegie Mellon University.</p>
+			""";
+
 	private static final String RULES = """
 			Take one of the four words apart: drag all of its letters onto the other three, to make three new words.
 			Only one word works as the starting word.
@@ -168,7 +174,7 @@ public class SparePartsApp extends JFrame {
 		addItem(menu, "How to Play", () -> JOptionPane.showMessageDialog(this, RULES.strip(), "How to Play",
 				JOptionPane.PLAIN_MESSAGE));
 		new AboutDialog(this, "Spare Parts", VERSION,
-				Logo.createIcon(SparePartsApp.class, "icon.png", AboutDialog.LOGO_WIDTH)).install(menu);
+				Logo.createIcon(SparePartsApp.class, "icon.png", AboutDialog.LOGO_WIDTH), ATTRIBUTION).install(menu);
 		JMenuBar bar = new JMenuBar();
 		bar.add(menu);
 		return bar;

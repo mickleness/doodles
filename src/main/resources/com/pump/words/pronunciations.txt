@@ -1,0 +1,2295 @@
+# American pronunciations of words in answers.txt, from the CMU Pronouncing Dictionary by Carnegie Mellon University (https://github.com/cmusphinx/cmudict, commit 74790861f6). See cmudict-LICENSE.txt. A word can have several. "1" marks a stressed vowel. Some words are missing.
+abash ah b ae1 sh
+abate ah b ey1 t
+abbey ae1 b iy
+abbot ae1 b ah t
+abhor ae b hh ao1 r
+abide ah b ay1 d
+abode ah b ow1 d
+abort ah b ao1 r t
+about ah b aw1 t
+above ah b ah1 v
+abuse ah b y uw1 s
+abuse ah b y uw1 z
+abuzz ah b ah1 z
+abyss ah b ih1 s
+acorn ey1 k ao r n
+acrid ae1 k r ih d
+actor ae1 k t er
+acute ah k y uw1 t
+adage ae1 d ah jh
+adage ae1 d ih jh
+adapt ah d ae1 p t
+adder ae1 d er
+adept ah d eh1 p t
+adieu ah d uw1
+admit ah d m ih1 t
+adobe ah d ow1 b iy
+adopt ah d aa1 p t
+adore ah d ao1 r
+adorn ah d ao1 r n
+adult ah d ah1 l t
+adult ae1 d ah l t
+aerie eh1 r iy
+affix ae1 f ih k s
+affix ah f ih1 k s
+afoot ah f uh1 t
+afoul ah f aw1 l
+after ae1 f t er
+again ah g eh1 n
+again ah g ey1 n
+agape ah g ey1 p
+agate ae1 g ah t
+agent ey1 jh ah n t
+agile ae1 jh ah l
+aging ey1 jh ih ng
+agony ae1 g ah n iy
+agree ah g r iy1
+ahead ah hh eh1 d
+aisle ay1 l
+aisle ay1 ah l
+alarm ah l aa1 r m
+album ae1 l b ah m
+alert ah l er1 t
+algae ae1 l jh iy
+alias ey1 l iy ah s
+alibi ae1 l ah b ay
+alien ey1 l iy ah n
+align ah l ay1 n
+alike ah l ay1 k
+alive ah l ay1 v
+allay ah l ey1
+alley ae1 l iy
+allow ah l aw1
+alloy ae1 l oy
+aloft ah l ao1 f t
+aloha ah l ow1 hh aa
+alone ah l ow1 n
+along ah l ao1 ng
+aloof ah l uw1 f
+aloud ah l aw1 d
+alpha ae1 l f ah
+altar ao1 l t er
+alter ao1 l t er
+amass ah m ae1 s
+amaze ah m ey1 z
+amber ae1 m b er
+amble ae1 m b ah l
+amend ah m eh1 n d
+amiss ah m ih1 s
+among ah m ah1 ng
+ample ae1 m p ah l
+amply ae1 m p l iy
+amuse ah m y uw1 z
+angel ey1 n jh ah l
+anger ae1 ng g er
+angle ae1 ng g ah l
+angry ae1 ng g r iy
+angst aa1 ng k s t
+anime ae n ih m ey1
+ankle ae1 ng k ah l
+annex ae1 n eh k s
+annex ah n eh1 k s
+annoy ah n oy1
+annul ae1 n ah l
+antic ae1 n t ih k
+antsy ae1 n t s iy
+anvil ae1 n v ah l
+aorta ey ao1 r t ah
+apart ah p aa1 r t
+aphid ae1 f ah d
+aphid ey1 f ah d
+apple ae1 p ah l
+apply ah p l ay1
+apron ey1 p r ah n
+aptly ae1 p t l iy
+arbor aa1 r b er
+arena er iy1 n ah
+argon aa1 r g aa n
+argue aa1 r g y uw
+arise er ay1 z
+armor aa1 r m er
+aroma er ow1 m ah
+arose er ow1 z
+array er ey1
+arrow ae1 r ow
+arrow eh1 r ow
+arson aa1 r s ah n
+artsy aa1 r t s iy1
+ashen ae1 sh ah n
+aside ah s ay1 d
+askew ah s k y uw1
+aspen ae1 s p ah n
+asset ae1 s eh t
+atlas ae1 t l ah s
+atoll ae1 t aa l
+atoll ae1 t ao l
+atoll ah t ow1 l
+atone ah t ow1 n
+atria ey1 t r iy ah
+attic ae1 t ih k
+audio aa1 d iy ow
+audit ao1 d ih t
+auger ao1 g er
+avail ah v ey1 l
+avert ah v er1 t
+avian ey1 v iy ah n
+avoid ah v oy1 d
+await ah w ey1 t
+awake ah w ey1 k
+award ah w ao1 r d
+aware ah w eh1 r
+awash ah w aa1 sh
+awful aa1 f ah l
+awful ao1 f ah l
+awoke ah w ow1 k
+axial ae1 k s iy ah l
+axiom ae1 k s iy ah m
+azure ae1 zh er
+bacon b ey1 k ah n
+badge b ae1 jh
+badly b ae1 d l iy
+bagel b ey1 g ah l
+baggy b ae1 g iy
+baker b ey1 k er
+balmy b aa1 m iy
+balsa b ao1 l s ah
+banal b ah n aa1 l
+bandy b ae1 n d iy
+banjo b ae1 n jh ow
+barge b aa1 r jh
+baron b ae1 r ah n
+baron b eh1 r ah n
+basic b ey1 s ih k
+basil b ae1 z ah l
+basin b ey1 s ah n
+basis b ey1 s ah s
+basis b ey1 s ih s
+batch b ae1 ch
+bathe b ey1 dh
+baton b ah t aa1 n
+baton b ae1 t aa n
+baton b ae1 t ah n
+batty b ae1 t iy
+bayou b ay1 uw
+beach b iy1 ch
+beady b iy1 d iy
+beard b ih1 r d
+beast b iy1 s t
+beech b iy1 ch
+beefy b iy1 f iy
+began b ih g ae1 n
+began b iy g ae1 n
+begin b ih g ih1 n
+begun b ih g ah1 n
+begun b ey1 g ah n
+beige b ey1 zh
+being b iy1 ih ng
+belch b eh1 l ch
+belle b eh1 l
+belly b eh1 l iy
+below b ih l ow1
+below b iy l ow1
+bench b eh1 n ch
+bendy b eh1 n d iy
+beret b eh1 r ah t
+beret b eh1 r ey t
+berry b eh1 r iy
+berth b er1 th
+beset b ih s eh1 t
+bevel b eh1 v ah l
+bigot b ih1 g ah t
+biker b ay1 k er
+billy b ih1 l iy
+bingo b ih1 ng g ow
+biome b ay1 ow m
+birch b er1 ch
+birth b er1 th
+bison b ay1 s ah n
+biter b ay1 t er
+black b l ae1 k
+blade b l ey1 d
+blame b l ey1 m
+bland b l ae1 n d
+blank b l ae1 ng k
+blare b l eh1 r
+blast b l ae1 s t
+blaze b l ey1 z
+bleak b l iy1 k
+bleed b l iy1 d
+bleep b l iy1 p
+blend b l eh1 n d
+bless b l eh1 s
+blimp b l ih1 m p
+blind b l ay1 n d
+blink b l ih1 ng k
+bliss b l ih1 s
+blitz b l ih1 t s
+bloat b l ow1 t
+block b l aa1 k
+bloke b l ow1 k
+blond b l aa1 n d
+blood b l ah1 d
+bloom b l uw1 m
+blown b l ow1 n
+bluff b l ah1 f
+blunt b l ah1 n t
+blurb b l er1 b
+blurt b l er1 t
+blush b l ah1 sh
+board b ao1 r d
+boast b ow1 s t
+bogus b ow1 g ah s
+bongo b aa1 ng g ow
+bonus b ow1 n ah s
+boost b uw1 s t
+booth b uw1 th
+booty b uw1 t iy
+booze b uw1 z
+borax b ao1 r ae k s
+bossy b ao1 s iy
+botch b aa1 ch
+bough b aw1
+bound b aw1 n d
+bowel b aw1 ah l
+boxer b aa1 k s er
+brace b r ey1 s
+braid b r ey1 d
+brain b r ey1 n
+brake b r ey1 k
+brand b r ae1 n d
+brash b r ae1 sh
+brass b r ae1 s
+brave b r ey1 v
+bravo b r aa1 v ow
+brawl b r ao1 l
+brawn b r ao1 n
+bread b r eh1 d
+break b r ey1 k
+breed b r iy1 d
+briar b r ay1 er
+bribe b r ay1 b
+brick b r ih1 k
+bride b r ay1 d
+brief b r iy1 f
+brier b r ay1 er
+brine b r ay1 n
+bring b r ih1 ng
+brink b r ih1 ng k
+brisk b r ih1 s k
+broad b r ao1 d
+broil b r oy1 l
+broke b r ow1 k
+brood b r uw1 d
+brook b r uh1 k
+broom b r uw1 m
+broth b r ao1 th
+brown b r aw1 n
+brunt b r ah1 n t
+brush b r ah1 sh
+brute b r uw1 t
+buddy b ah1 d iy
+budge b ah1 jh
+buggy b ah1 g iy
+bugle b y uw1 g ah l
+build b ih1 l d
+built b ih1 l t
+bulge b ah1 l jh
+bulky b ah1 l k iy
+bully b uh1 l iy
+bumpy b ah1 m p iy
+bunch b ah1 n ch
+bunny b ah1 n iy
+burly b er1 l iy
+burnt b er1 n t
+burst b er1 s t
+bushy b uh1 sh iy
+butch b uh1 ch
+butte b y uw1 t
+buyer b ay1 er
+bylaw b ay1 l ao
+byway b ay1 w ey
+cabal k ah b aa1 l
+cabin k ae1 b ah n
+cable k ey1 b ah l
+cacao k ah k ey1 ow
+cache k ae1 sh
+cache k ae sh ey1
+cacti k ae1 k t ay
+cacti k ae1 k t iy
+cadet k ah d eh1 t
+cadre k ae1 d r iy
+cagey k ey1 jh iy
+camel k ae1 m ah l
+cameo k ae1 m iy ow
+canal k ah n ae1 l
+candy k ae1 n d iy
+canny k ae1 n iy
+canoe k ah n uw1
+canon k ae1 n ah n
+caper k ey1 p er
+carat k eh1 r ah t
+carer k eh1 r er
+cargo k aa1 r g ow
+carol k ae1 r ah l
+carol k eh1 r ah l
+carry k ae1 r iy
+carry k eh1 r iy
+carve k aa1 r v
+caste k ae1 s t
+catch k ae1 ch
+cater k ey1 t er
+catty k ae1 t iy
+caulk k aa1 k
+caulk k ao1 k
+cause k aa1 z
+cause k ao1 z
+cease s iy1 s
+cedar s iy1 d er
+cello ch eh1 l ow
+chafe ch ey1 f
+chain ch ey1 n
+chair ch eh1 r
+chalk ch aa1 k
+chalk ch ao1 k
+champ ch ae1 m p
+chant ch ae1 n t
+chaos k ey1 aa s
+chard ch aa1 r d
+charm ch aa1 r m
+chart ch aa1 r t
+chase ch ey1 s
+chasm k ae1 z ah m
+cheap ch iy1 p
+cheat ch iy1 t
+check ch eh1 k
+cheek ch iy1 k
+cheer ch ih1 r
+chemo k iy1 m ow
+chess ch eh1 s
+chest ch eh1 s t
+chewy ch uw1 iy
+chick ch ih1 k
+chide ch ay1 d
+chief ch iy1 f
+child ch ay1 l d
+chili ch ih1 l iy
+chill ch ih1 l
+chime ch ay1 m
+chimp ch ih1 m p
+chirp ch er1 p
+choir k w ay1 er
+choke ch ow1 k
+chomp ch aa1 m p
+chord k ao1 r d
+chore ch ao1 r
+chose ch ow1 z
+chuck ch ah1 k
+chump ch ah1 m p
+chunk ch ah1 ng k
+churn ch er1 n
+chute sh uw1 t
+cider s ay1 d er
+cigar s ih g aa1 r
+circa s er1 k ah
+civic s ih1 v ih k
+civil s ih1 v ah l
+clack k l ae1 k
+claim k l ey1 m
+clamp k l ae1 m p
+clang k l ae1 ng
+clank k l ae1 ng k
+clash k l ae1 sh
+clasp k l ae1 s p
+class k l ae1 s
+clean k l iy1 n
+clear k l ih1 r
+cleat k l iy1 t
+cleft k l eh1 f t
+clerk k l er1 k
+click k l ih1 k
+cliff k l ih1 f
+climb k l ay1 m
+cling k l ih1 ng
+clink k l ih1 ng k
+cloak k l ow1 k
+clock k l aa1 k
+clone k l ow1 n
+close k l ow1 s
+close k l ow1 z
+cloth k l ao1 th
+cloud k l aw1 d
+clout k l aw1 t
+clove k l ow1 v
+clown k l aw1 n
+cluck k l ah1 k
+clump k l ah1 m p
+clung k l ah1 ng
+clunk k l ah1 ng k
+coach k ow1 ch
+coast k ow1 s t
+cobra k ow1 b r ah
+cocky k aa1 k iy
+cocoa k ow1 k ow
+coder k ow1 d er
+colon k ow1 l ah n
+color k ah1 l er
+color k ao1 l er
+combo k aa1 m b ow
+comet k aa1 m ah t
+comfy k ah1 m f iy
+comic k aa1 m ih k
+comma k aa1 m ah
+conch k aa1 n ch
+conch k aa1 ng k
+condo k aa1 n d ow
+coral k ao1 r ah l
+corny k ao1 r n iy
+couch k aw1 ch
+cough k aa1 f
+cough k ao1 f
+could k uh1 d
+count k aw1 n t
+court k ao1 r t
+coven k ah1 v ah n
+coven k ow1 v ah n
+cover k ah1 v er
+covet k ah1 v ah t
+cower k aw1 er
+coyly k oy1 l iy
+crack k r ae1 k
+craft k r ae1 f t
+cramp k r ae1 m p
+crane k r ey1 n
+crank k r ae1 ng k
+crash k r ae1 sh
+crass k r ae1 s
+crate k r ey1 t
+crave k r ey1 v
+crawl k r ao1 l
+craze k r ey1 z
+crazy k r ey1 z iy
+creak k r iy1 k
+cream k r iy1 m
+credo k r ey1 d ow
+credo k r iy1 d ow
+creed k r iy1 d
+creek k r iy1 k
+creep k r iy1 p
+creme k r iy1 m
+crepe k r ey1 p
+crept k r eh1 p t
+crest k r eh1 s t
+crick k r ih1 k
+cried k r ay1 d
+crime k r ay1 m
+crimp k r ih1 m p
+crisp k r ih1 s p
+croak k r ow1 k
+crock k r aa1 k
+crone k r ow1 n
+crony k r ow1 n iy
+crook k r uh1 k
+croon k r uw1 n
+cross k r ao1 s
+crowd k r aw1 d
+crown k r aw1 n
+crude k r uw1 d
+cruel k r uw1 ah l
+cruel k r uw1 l
+crumb k r ah1 m
+crush k r ah1 sh
+crust k r ah1 s t
+crypt k r ih1 p t
+cubic k y uw1 b ih k
+cumin k y uw1 m ah n
+curio k y uh1 r iy ow
+curly k er1 l iy
+curry k ah1 r iy
+curry k er1 iy
+curse k er1 s
+curve k er1 v
+curvy k er1 v iy
+cushy k uh1 sh iy
+cuter k y uw1 t er
+cutie k y uw1 t iy
+cycle s ay1 k ah l
+cynic s ih1 n ih k
+daddy d ae1 d iy
+daffy d ae1 f iy
+daily d ey1 l iy
+dairy d eh1 r iy
+daisy d ey1 z iy
+dally d ae1 l iy
+dance d ae1 n s
+dandy d ae1 n d iy
+dated d ey1 t ih d
+datum d ae1 t ah m
+datum d ey1 t ah m
+daunt d ao1 n t
+dealt d eh1 l t
+death d eh1 th
+debit d eh1 b ih t
+debug d iy b ah1 g
+debut d ey b y uw1
+debut d ey1 b y uw
+decay d ih k ey1
+decor d ih k ao1 r
+decor d ey1 k ao r
+decoy d ah k oy1
+decry d ih k r ay1
+defer d ih f er1
+deify d iy1 ah f ay
+deign d ey1 n
+deity d iy1 ah t iy
+delay d ih l ey1
+delta d eh1 l t ah
+delve d eh1 l v
+demon d iy1 m ah n
+demur d ih m er1
+denim d eh1 n ah m
+dense d eh1 n s
+depot d iy1 p ow
+depth d eh1 p th
+deter d ih t er1
+detox d iy1 t aa k s
+deuce d uw1 s
+devil d eh1 v ah l
+diary d ay1 er iy
+diary d ay1 r iy
+dicey d ay1 s iy
+digit d ih1 jh ah t
+digit d ih1 jh ih t
+dimly d ih1 m l iy
+diner d ay1 n er
+dingo d ih1 ng g ow
+dingy d ih1 n jh iy
+dirge d er1 jh
+dirty d er1 t iy
+disco d ih1 s k ow
+ditch d ih1 ch
+ditsy d ih1 t s iy
+ditto d ih1 t ow
+ditty d ih1 t iy
+diver d ay1 v er
+dizzy d ih1 z iy
+dodge d aa1 jh
+doggy d ao1 g iy
+dogma d aa1 g m ah
+doily d oy1 l iy
+doing d uw1 ih ng
+dolly d aa1 l iy
+donor d ow1 n er
+donut d ow1 n ah t
+doozy d uw1 z iy
+dotty d aa1 t iy
+doubt d aw1 t
+dough d ow1
+douse d aw1 s
+dowel d aw1 ah l
+downy d aw1 n iy
+dowry d aw1 r iy
+dozen d ah1 z ah n
+draft d r ae1 f t
+drain d r ey1 n
+drama d r aa1 m ah
+drank d r ae1 ng k
+drape d r ey1 p
+drawl d r ao1 l
+drawn d r ao1 n
+dread d r eh1 d
+dream d r iy1 m
+dress d r eh1 s
+dried d r ay1 d
+drier d r ay1 er
+drift d r ih1 f t
+drill d r ih1 l
+drink d r ih1 ng k
+drive d r ay1 v
+droll d r ow1 l
+drone d r ow1 n
+drool d r uw1 l
+droop d r uw1 p
+drove d r ow1 v
+drown d r aw1 n
+druid d r uw1 ih d
+drunk d r ah1 ng k
+dryer d r ay1 er
+dryly d r ay1 l iy
+dummy d ah1 m iy
+dumpy d ah1 m p iy
+dusty d ah1 s t iy
+dwarf d w ao1 r f
+dweeb d w iy1 b
+dwell d w eh1 l
+dying d ay1 ih ng
+eager iy1 g er
+eagle iy1 g ah l
+early er1 l iy
+earth er1 th
+easel iy1 z ah l
+eaten iy1 t ah n
+eater iy1 t er
+ebony eh1 b ah n iy
+edict iy1 d ih k t
+edify eh1 d ah f ay
+eerie ih1 r iy
+eight ey1 t
+eject ih jh eh1 k t
+elate ih l ey1 t
+elbow eh1 l b ow
+elder eh1 l d er
+elect ih l eh1 k t
+elegy eh1 l ah jh iy
+elite ih l iy1 t
+elite ey l iy1 t
+elope ih l ow1 p
+elude ih l uw1 d
+email iy m ey1 l
+embed ih m b eh1 d
+ember eh1 m b er
+empty eh1 m p t iy
+empty eh1 m t iy
+enact ih n ae1 k t
+endow eh n d aw1
+enema eh1 n ah m ah
+enemy eh1 n ah m iy
+enjoy eh n jh oy1
+enjoy ih n jh oy1
+ennui eh n uw1 iy
+ensue ih n s uw1
+enter eh1 n t er
+enter eh1 n er
+entry eh1 n t r iy
+envoy eh1 n v oy
+envoy aa1 n v oy
+epoch eh1 p ah k
+epoch iy1 p ah k
+epoxy ih p aa1 k s iy
+equal iy1 k w ah l
+equip ih k w ih1 p
+erase ih r ey1 s
+erase iy r ey1 s
+erect ih r eh1 k t
+erode ih r ow1 d
+erode iy1 r ow d
+error eh1 r er
+erupt ih r ah1 p t
+erupt iy1 r ah p t
+essay eh s ey1
+essay eh1 s ey
+ether iy1 th er
+ethic eh1 th ih k
+ethos iy1 th aa s
+evade ih v ey1 d
+evade iy v ey1 d
+event ih v eh1 n t
+event iy v eh1 n t
+every eh1 v er iy
+every eh1 v r iy
+evict ih v ih1 k t
+evoke ih v ow1 k
+evoke iy v ow1 k
+exact ih g z ae1 k t
+exalt ih g z ao1 l t
+excel ih k s eh1 l
+exert ih g z er1 t
+exile eh1 g z ay l
+exile eh1 k s ay l
+exist ih g z ih1 s t
+expel ih k s p eh1 l
+extra eh1 k s t r ah
+exude ih g z uw1 d
+exult ih g z ah1 l t
+fable f ey1 b ah l
+facet f ae1 s ah t
+faint f ey1 n t
+fairy f eh1 r iy
+faith f ey1 th
+false f ao1 l s
+fancy f ae1 n s iy
+fanny f ae1 n iy
+farce f aa1 r s
+fatal f ey1 t ah l
+fault f ao1 l t
+fauna f ao1 n ah
+favor f ey1 v er
+feast f iy1 s t
+feign f ey1 n
+feint f ey1 n t
+felon f eh1 l ah n
+femur f iy1 m er
+fence f eh1 n s
+feral f eh1 r ah l
+ferry f eh1 r iy
+fetal f iy1 t ah l
+fetch f eh1 ch
+fetid f eh1 t ah d
+fetus f iy1 t ah s
+fever f iy1 v er
+fewer f y uw1 er
+fiber f ay1 b er
+field f iy1 l d
+fiend f iy1 n d
+fiery f ay1 er iy
+fifth f ih1 f th
+fifth f ih1 th
+fifty f ih1 f t iy
+fight f ay1 t
+filet f ih l ey1
+filth f ih1 l th
+final f ay1 n ah l
+finch f ih1 n ch
+finer f ay1 n er
+first f er1 s t
+fishy f ih1 sh iy
+fixer f ih1 k s er
+fjord f y ao1 r d
+flack f l ae1 k
+flail f l ey1 l
+flair f l eh1 r
+flake f l ey1 k
+flaky f l ey1 k iy
+flame f l ey1 m
+flank f l ae1 ng k
+flare f l eh1 r
+flash f l ae1 sh
+flask f l ae1 s k
+fleck f l eh1 k
+fleet f l iy1 t
+flesh f l eh1 sh
+flick f l ih1 k
+flier f l ay1 er
+fling f l ih1 ng
+flint f l ih1 n t
+flirt f l er1 t
+float f l ow1 t
+flock f l aa1 k
+flood f l ah1 d
+floor f l ao1 r
+flora f l ao1 r ah
+floss f l aa1 s
+flour f l aw1 er
+flour f l aw1 r
+flout f l aw1 t
+flown f l ow1 n
+fluff f l ah1 f
+fluid f l uw1 ah d
+fluid f l uw1 ih d
+fluke f l uw1 k
+flung f l ah1 ng
+flunk f l ah1 ng k
+flush f l ah1 sh
+flute f l uw1 t
+flyby f l ay1 b ay
+flyer f l ay1 er
+foamy f ow1 m iy
+focal f ow1 k ah l
+focus f ow1 k ah s
+focus f ow1 k ih s
+foggy f aa1 g iy
+foist f oy1 s t
+folio f ow1 l iy ow
+folly f aa1 l iy
+foray f ao1 r ey
+force f ao1 r s
+forge f ao1 r jh
+forgo f ao r g ow1
+forte f ao1 r t ey
+forte f ao1 r t
+forth f ao1 r th
+forty f ao1 r t iy
+forum f ao1 r ah m
+found f aw1 n d
+foyer f oy1 er
+frail f r ey1 l
+frame f r ey1 m
+frank f r ae1 ng k
+fraud f r ao1 d
+freak f r iy1 k
+freed f r iy1 d
+freer f r iy1 er
+fresh f r eh1 sh
+friar f r ay1 er
+fried f r ay1 d
+fried f r iy1 d
+frill f r ih1 l
+frisk f r ih1 s k
+frizz f r ih1 z
+frock f r aa1 k
+frond f r aa1 n d
+front f r ah1 n t
+frost f r ao1 s t
+froth f r ao1 th
+frown f r aw1 n
+froze f r ow1 z
+fruit f r uw1 t
+fryer f r ay1 er
+fudge f ah1 jh
+fugue f y uw1 g
+fully f uh1 l iy
+fungi f ah1 n jh ay
+funky f ah1 ng k iy
+funny f ah1 n iy
+furor f y uh1 r ao r
+furry f er1 iy
+fussy f ah1 s iy
+fuzzy f ah1 z iy
+gable g ey1 b ah l
+gaffe g ae1 f
+gaily g ey1 l iy
+gamer g ey1 m er
+gamma g ae1 m ah
+gamut g ae1 m ah t
+gator g ey1 t er
+gaudy g ao1 d iy
+gauge g ey1 jh
+gaunt g ao1 n t
+gauze g ao1 z
+gavel g ae1 v ah l
+gawky g ao1 k iy
+gecko g eh1 k ow
+geeky g iy1 k iy
+geese g iy1 s
+genie jh iy1 n iy
+genre zh aa1 n r ah
+ghost g ow1 s t
+ghoul g uw1 l
+giant jh ay1 ah n t
+giddy g ih1 d iy
+girth g er1 th
+given g ih1 v ah n
+given g ih1 v ih n
+giver g ih1 v er
+gizmo g ih1 z m ow
+glade g l ey1 d
+gland g l ae1 n d
+glare g l eh1 r
+glass g l ae1 s
+glaze g l ey1 z
+gleam g l iy1 m
+glean g l iy1 n
+glide g l ay1 d
+glint g l ih1 n t
+glitz g l ih1 t s
+gloat g l ow1 t
+globe g l ow1 b
+gloom g l uw1 m
+glory g l ao1 r iy
+gloss g l ao1 s
+glove g l ah1 v
+gnarl n aa1 r l
+gnash n ae1 sh
+gnome n ow1 m
+godly g aa1 d l iy
+going g ow1 ih ng
+going g ow1 ih n
+golly g aa1 l iy
+goner g aa1 n er
+gooey g uw1 iy
+goofy g uw1 f iy
+goose g uw1 s
+gorge g ao1 r jh
+gouge g aw1 jh
+gourd g ao1 r d
+grace g r ey1 s
+grade g r ey1 d
+graft g r ae1 f t
+grail g r ey1 l
+grain g r ey1 n
+grand g r ae1 n d
+grant g r ae1 n t
+grape g r ey1 p
+graph g r ae1 f
+grasp g r ae1 s p
+grass g r ae1 s
+grate g r ey1 t
+grave g r ey1 v
+gravy g r ey1 v iy
+graze g r ey1 z
+great g r ey1 t
+greed g r iy1 d
+green g r iy1 n
+greet g r iy1 t
+grief g r iy1 f
+grill g r ih1 l
+grime g r ay1 m
+grimy g r ay1 m iy
+grind g r ay1 n d
+gripe g r ay1 p
+groan g r ow1 n
+groin g r oy1 n
+groom g r uw1 m
+grope g r ow1 p
+gross g r ow1 s
+group g r uw1 p
+grout g r aw1 t
+grove g r ow1 v
+growl g r aw1 l
+grown g r ow1 n
+gruel g r uw1 ih l
+gruff g r ah1 f
+grump g r ah1 m p
+grunt g r ah1 n t
+guano g w aa1 n ow
+guard g aa1 r d
+guava g w aa1 v ah
+guess g eh1 s
+guest g eh1 s t
+guide g ay1 d
+guild g ih1 l d
+guile g ay1 l
+guilt g ih1 l t
+guise g ay1 z
+gulag g y uw1 l ae g
+gulag g uw1 l aa g
+gulch g ah1 l ch
+gully g ah1 l iy
+gumbo g ah1 m b ow
+gummy g ah1 m iy
+guppy g ah1 p iy
+gusto g ah1 s t ow
+gusty g ah1 s t iy
+gutsy g ah1 t s iy1
+gypsy jh ih1 p s iy
+habit hh ae1 b ah t
+haiku hh ay1 k uw
+hairy hh eh1 r iy
+halve hh ae1 v
+handy hh ae1 n d iy
+happy hh ae1 p iy
+hardy hh aa1 r d iy
+harem hh eh1 r ah m
+harry hh eh1 r iy
+harsh hh aa1 r sh
+haste hh ey1 s t
+hasty hh ey1 s t iy
+hatch hh ae1 ch
+haunt hh ao1 n t
+haute hh ow1 t
+haute hh ah1 t
+haven hh ey1 v ah n
+havoc hh ae1 v ah k
+hazel hh ey1 z ah l
+heady hh eh1 d iy
+heard hh er1 d
+heart hh aa1 r t
+heath hh iy1 th
+heave hh iy1 v
+heavy hh eh1 v iy
+hedge hh eh1 jh
+hefty hh eh1 f t iy
+heist hh ay1 s t
+helix hh iy1 l ih k s
+hello hh ah l ow1
+hello hh eh l ow1
+hence hh eh1 n s
+heron hh eh1 r ah n
+hertz hh eh1 r t s
+hertz hh er1 t s
+hilly hh ih1 l iy
+hinge hh ih1 n jh
+hippo hh ih1 p ow
+hitch hh ih1 ch
+hoard hh ao1 r d
+hobby hh aa1 b iy
+hoist hh oy1 s t
+hokey hh ow1 k iy
+holly hh aa1 l iy
+honey hh ah1 n iy
+honor aa1 n er
+horde hh ao1 r d
+horse hh ao1 r s
+hotel hh ow t eh1 l
+hotly hh aa1 t l iy
+hound hh aw1 n d
+house hh aw1 s
+hovel hh ah1 v ah l
+hover hh ah1 v er
+howdy hh aw1 d iy
+hubby hh ah1 b iy
+human hh y uw1 m ah n
+human y uw1 m ah n
+humid hh y uw1 m ah d
+humid hh y uw1 m ih d
+humid y uw1 m ah d
+humid y uw1 m ih d
+humor hh y uw1 m er
+hunch hh ah1 n ch
+hunky hh ah1 ng k iy
+hurry hh er1 iy
+husky hh ah1 s k iy
+hutch hh ah1 ch
+hydra hh ay1 d r ah
+hyena hh ay iy1 n ah
+hyper hh ay1 p er
+icily ay1 s ih l iy
+icing ay1 s ih ng
+ideal ay d iy1 l
+idiom ih1 d iy ah m
+idiot ih1 d iy ah t
+igloo ih1 g l uw
+image ih1 m ah jh
+image ih1 m ih jh
+imbue ih m b y uw1
+imply ih m p l ay1
+inane ih n ey1 n
+inbox ih1 n b aa k s
+incur ih n k er1
+index ih1 n d eh k s
+inept ih n eh1 p t
+inert ih n er1 t
+infer ih n f er1
+ingot ih1 ng g ah t
+inlay ih1 n l ey
+inlet ih1 n l eh t
+inner ih1 n er
+input ih1 n p uh t
+inset ih1 n s eh t
+intro ih1 n t r ow
+irate ay r ey1 t
+irony ay1 r ah n iy
+islet ay1 l ih t
+issue ih1 sh uw
+itchy ih1 ch iy
+ivory ay1 v er iy
+ivory ay1 v r iy
+jaunt jh ao1 n t
+jazzy jh ae1 z iy
+jelly jh eh1 l iy
+jerky jh er1 k iy
+jetty jh eh1 t iy
+jewel jh uw1 ah l
+jewel jh uw1 l
+jiffy jh ih1 f iy
+jihad jh iy1 hh ae d
+jihad jh iy1 hh aa d
+joint jh oy1 n t
+joist jh oy1 s t
+joker jh ow1 k er
+jolly jh aa1 l iy
+joule jh uw1 l
+joust jh aw1 s t
+judge jh ah1 jh
+juice jh uw1 s
+juicy jh uw1 s iy
+jumbo jh ah1 m b ow
+jumpy jh ah1 m p iy
+juror jh uh1 r er
+karma k aa1 r m ah
+kayak k ay1 ae k
+kazoo k ah z uw1
+kebab k ah b aa1 b
+khaki k aa1 k iy
+khaki k ae1 k iy
+kiddy k ih1 d iy
+kiosk k iy1 ao s k
+kitty k ih1 t iy
+klutz k l ah1 t s
+knack n ae1 k
+knave n ey1 v
+knead n iy1 d
+kneed n iy1 d
+kneel n iy1 l
+knell n eh1 l
+knife n ay1 f
+knock n aa1 k
+knoll n ow1 l
+known n ow1 n
+koala k ow aa1 l ah
+kooky k uw1 k iy
+krill k r ih1 l
+kudos k uw1 d ow s
+kudzu k ah1 d z uw
+label l ey1 b ah l
+labor l ey1 b er
+laden l ey1 d ah n
+ladle l ey1 d ah l
+lance l ae1 n s
+lanky l ae1 ng k iy
+lapel l ah p eh1 l
+lapse l ae1 p s
+large l aa1 r jh
+larva l aa1 r v ah
+laser l ey1 z er
+lasso l ae1 s ow
+latch l ae1 ch
+later l ey1 t er
+lathe l ey1 dh
+latte l aa1 t ey
+laugh l ae1 f
+layer l ey1 er
+leafy l iy1 f iy
+leaky l iy1 k iy
+learn l er1 n
+lease l iy1 s
+leash l iy1 sh
+least l iy1 s t
+leave l iy1 v
+ledge l eh1 jh
+leech l iy1 ch
+leery l ih1 r iy
+lefty l eh1 f t iy
+legal l iy1 g ah l
+legit l eh1 jh ih t
+legit l ah jh ih1 t
+lemon l eh1 m ah n
+lemur l iy1 m er
+leper l eh1 p er
+level l eh1 v ah l
+lever l eh1 v er
+lever l iy1 v er
+libel l ay1 b ah l
+liege l iy1 jh
+lifer l ay1 f er
+light l ay1 t
+liken l ay1 k ah n
+lilac l ay1 l ae k
+limbo l ih1 m b ow
+limit l ih1 m ah t
+linen l ih1 n ah n
+liner l ay1 n er
+lingo l ih1 ng g ow
+lipid l ay1 p ah d
+lithe l ay1 dh
+liven l ay1 v ah n
+liver l ih1 v er
+livid l ih1 v ih d
+llama l aa1 m ah
+loath l ow1 th
+lobby l aa1 b iy
+local l ow1 k ah l
+locus l ow1 k ah s
+lodge l aa1 jh
+lofty l ao1 f t iy
+logic l aa1 jh ih k
+loner l ow1 n er
+loopy l uw1 p iy
+loose l uw1 s
+lorry l ao1 r iy
+loser l uw1 z er
+lotto l aa1 t ow
+lotus l ow1 t ah s
+louse l aw1 s
+lousy l aw1 z iy
+lover l ah1 v er
+lower l ow1 er
+lowly l ow1 l iy
+loyal l oy1 ah l
+lucid l uw1 s ah d
+lucky l ah1 k iy
+lumen l uw1 m ah n
+lumpy l ah1 m p iy
+lunar l uw1 n er
+lunch l ah1 n ch
+lunge l ah1 n jh
+lurch l er1 ch
+lurid l uh1 r ah d
+lying l ay1 ih ng
+lymph l ih1 m f
+lyric l ih1 r ih k
+macaw m ah k ao1
+macho m aa1 ch ow
+macro m ae1 k r ow
+madam m ae1 d ah m
+madly m ae1 d l iy
+mafia m aa1 f iy ah
+magic m ae1 jh ih k
+magma m ae1 g m ah
+maize m ey1 z
+major m ey1 jh er
+maker m ey1 k er
+mamba m aa1 m b ah
+mambo m aa1 m b ow
+mange m ey1 n jh
+mango m ae1 ng g ow
+mangy m ey1 n jh iy
+mania m ey1 n iy ah
+manic m ae1 n ih k
+manly m ae1 n l iy
+manor m ae1 n er
+maple m ey1 p ah l
+march m aa1 r ch
+marry m eh1 r iy
+marsh m aa1 r sh
+mason m ey1 s ah n
+match m ae1 ch
+matte m ae1 t
+mauve m ao1 v
+maven m ey1 v ah n
+maxim m ae1 k s ah m
+maybe m ey1 b iy
+mayor m ey1 er
+mealy m iy1 l iy
+meant m eh1 n t
+meaty m iy1 t iy
+medal m eh1 d ah l
+media m iy1 d iy ah
+medic m eh1 d ih k
+melee m ey1 l ey
+melon m eh1 l ah n
+mercy m er1 s iy
+merge m er1 jh
+merit m eh1 r ah t
+merry m eh1 r iy
+messy m eh1 s iy
+metal m eh1 t ah l
+meter m iy1 t er
+metro m eh1 t r ow
+micro m ay1 k r ow
+midst m ih1 d s t
+midst m ih1 s t
+might m ay1 t
+milky m ih1 l k iy
+mimic m ih1 m ih k
+mince m ih1 n s
+miner m ay1 n er
+minor m ay1 n er
+minus m ay1 n ah s
+mirth m er1 th
+miser m ay1 z er
+misty m ih1 s t iy
+mocha m ow1 k ah
+modal m ow1 d ah l
+model m aa1 d ah l
+modem m ow1 d ah m
+mogul m ow1 g ah l
+moist m oy1 s t
+molar m ow1 l ah r
+moldy m ow1 l d iy
+mommy m aa1 m iy
+money m ah1 n iy
+month m ah1 n th
+moody m uw1 d iy
+moose m uw1 s
+moral m ao1 r ah l
+moray m er ey1
+moray m ao1 r ey
+moron m ao1 r aa n
+morph m ao1 r f
+mosey m ow1 z iy
+mossy m ao1 s iy
+motel m ow t eh1 l
+motif m ow t iy1 f
+motor m ow1 t er
+motto m aa1 t ow
+mound m aw1 n d
+mount m aw1 n t
+mourn m ao1 r n
+mouse m aw1 s
+mousy m aw1 s iy
+mouth m aw1 th
+mover m uw1 v er
+movie m uw1 v iy
+mower m ow1 er
+moxie m aa1 k s iy
+mucus m y uw1 k ah s
+muddy m ah1 d iy
+muggy m ah1 g iy
+mulch m ah1 l ch
+mummy m ah1 m iy
+munch m ah1 n ch
+mural m y uh1 r ah l
+murky m er1 k iy
+mushy m ah1 sh iy
+music m y uw1 z ih k
+musky m ah1 s k iy
+musty m ah1 s t iy
+nacho n ae1 ch ow
+nacho n aa1 ch ow
+naive n ay iy1 v
+nanny n ae1 n iy
+nasal n ey1 z ah l
+nasty n ae1 s t iy
+natal n ey1 t ah l
+natal n ah t aa1 l
+naval n ey1 v ah l
+navel n ey1 v ah l
+needy n iy1 d iy
+neigh n ey1
+nerdy n er1 d iy
+nerve n er1 v
+never n eh1 v er
+newer n uw1 er
+newly n uw1 l iy
+nexus n eh1 k s ah s
+nicer n ay1 s er
+niche n ih1 ch
+niece n iy1 s
+nifty n ih1 f t iy
+night n ay1 t
+ninja n ih1 n jh ah
+ninny n ih1 n iy
+ninth n ay1 n th
+nippy n ih1 p iy
+noble n ow1 b ah l
+nobly n aa1 b l iy
+noise n oy1 z
+noisy n oy1 z iy
+nomad n ow1 m ae d
+noose n uw1 s
+north n ao1 r th
+notch n aa1 ch
+noted n ow1 t ah d
+noted n ow1 t ih d
+novel n aa1 v ah l
+nudge n ah1 jh
+nurse n er1 s
+nutty n ah1 t iy
+nylon n ay1 l aa n
+nymph n ih1 m f
+oasis ow ey1 s ih s
+obese ow b iy1 s
+obese ah b iy1 s
+occur ah k er1
+ocean ow1 sh ah n
+ochre ow1 k er
+octet aa k t eh1 t
+oddly aa1 d l iy
+offer ao1 f er
+often ao1 f ah n
+often ao1 f t ah n
+older ow1 l d er
+oldie ow1 l d iy
+olive aa1 l ah v
+olive aa1 l ih v
+omega ow m eh1 g ah
+omega ow m ey1 g ah
+onion ah1 n y ah n
+onset aa1 n s eh t
+onset ao1 n s eh t
+opera aa1 p r ah
+opine ow p ay1 n
+opium ow1 p iy ah m
+optic aa1 p t ih k
+orbit ao1 r b ah t
+order ao1 r d er
+organ ao1 r g ah n
+other ah1 dh er
+otter aa1 t er
+ought ao1 t
+ounce aw1 n s
+outdo aw t d uw1
+outer aw1 t er
+ovary ow1 v er iy
+overt ow v er1 t
+overt ow1 v er t
+owner ow1 n er
+ozone ow1 z ow n
+paddy p ae1 d iy
+pagan p ey1 g ah n
+pager p ey1 jh er
+paint p ey1 n t
+panda p ae1 n d ah
+panel p ae1 n ah l
+panic p ae1 n ih k
+pansy p ae1 n z iy
+papal p ey1 p ah l
+paper p ey1 p er
+parka p aa1 r k ah
+parry p eh1 r iy
+parse p aa1 r s
+party p aa1 r t iy
+pasta p aa1 s t ah
+paste p ey1 s t
+patch p ae1 ch
+patio p ae1 t iy ow
+patsy p ae1 t s iy
+patty p ae1 t iy
+pause p ao1 z
+payee p ey iy1
+payer p ey1 er
+peace p iy1 s
+peach p iy1 ch
+pearl p er1 l
+pecan p ah k aa1 n
+pecan p iy1 k aa n
+pecan p ih k ae1 n
+pedal p eh1 d ah l
+peeve p iy1 v
+penal p iy1 n ah l
+penny p eh1 n iy
+peony p iy1 ah n iy
+peppy p eh1 p iy
+perch p er1 ch
+peril p eh1 r ah l
+perky p er1 k iy
+pesky p eh1 s k iy
+petal p eh1 t ah l
+petty p eh1 t iy
+phase f ey1 z
+phish f ih1 sh
+phone f ow1 n
+phony f ow1 n iy
+photo f ow1 t ow
+piano p iy ae1 n ow
+piano p iy ae1 n ah
+picky p ih1 k iy
+piece p iy1 s
+piety p ay1 ah t iy
+piggy p ih1 g iy
+pilot p ay1 l ah t
+pinch p ih1 n ch
+pinky p ih1 ng k iy
+pinto p ih1 n t ow
+pious p ay1 ah s
+piper p ay1 p er
+pique p iy1 k
+pitch p ih1 ch
+pithy p ih1 th iy
+pivot p ih1 v ah t
+pixel p ih1 k s ah l
+pixie p ih1 k s iy
+pizza p iy1 t s ah
+place p l ey1 s
+plaid p l ae1 d
+plain p l ey1 n
+plane p l ey1 n
+plank p l ae1 ng k
+plant p l ae1 n t
+plate p l ey1 t
+plaza p l aa1 z ah
+plaza p l ae1 z ah
+plead p l iy1 d
+pleat p l iy1 t
+plied p l ay1 d
+pluck p l ah1 k
+plumb p l ah1 m
+plume p l uw1 m
+plump p l ah1 m p
+plunk p l ah1 ng k
+plush p l ah1 sh
+poach p ow1 ch
+point p oy1 n t
+poise p oy1 z
+poker p ow1 k er
+polar p ow1 l er
+polio p ow1 l iy ow
+polka p ow1 l k aa
+polka p ow1 k aa
+polyp p aa1 l ih p
+poppy p aa1 p iy
+porch p ao1 r ch
+posit p aa1 z ah t
+posse p aa1 s iy
+potty p aa1 t iy
+pouch p aw1 ch
+pound p aw1 n d
+power p aw1 er
+prank p r ae1 ng k
+prawn p r ao1 n
+preen p r iy1 n
+press p r eh1 s
+price p r ay1 s
+prick p r ih1 k
+pride p r ay1 d
+pried p r ay1 d
+prime p r ay1 m
+primp p r ih1 m p
+print p r ih1 n t
+prior p r ay1 er
+prism p r ih1 z ah m
+privy p r ih1 v iy
+prize p r ay1 z
+probe p r ow1 b
+promo p r ow1 m ow
+prone p r ow1 n
+prong p r ao1 ng
+proof p r uw1 f
+prose p r ow1 z
+proud p r aw1 d
+prove p r uw1 v
+prowl p r aw1 l
+proxy p r aa1 k s iy
+prude p r uw1 d
+prune p r uw1 n
+psalm s aa1 l m
+psalm s aa1 m
+psych s ay1 k
+pudgy p ah1 jh iy
+puffy p ah1 f iy
+pulse p ah1 l s
+punch p ah1 n ch
+pupil p y uw1 p ah l
+puppy p ah1 p iy
+puree p y uh r ey1
+purge p er1 jh
+purse p er1 s
+pushy p uh1 sh iy
+putty p ah1 t iy
+pygmy p ih1 g m iy
+quack k w ae1 k
+quail k w ey1 l
+quake k w ey1 k
+quart k w ao1 r t
+quash k w ao1 sh
+quasi k w aa1 s iy
+queen k w iy1 n
+queer k w ih1 r
+quell k w eh1 l
+query k w iy1 r iy
+quest k w eh1 s t
+queue k y uw1
+quick k w ih1 k
+quiet k w ay1 ah t
+quill k w ih1 l
+quilt k w ih1 l t
+quirk k w er1 k
+quite k w ay1 t
+quota k w ow1 t ah
+quote k w ow1 t
+rabbi r ae1 b ay
+rabid r ae1 b ih d
+rabid r ey1 b ih d
+racer r ey1 s er
+radar r ey1 d aa r
+radio r ey1 d iy ow
+rainy r ey1 n iy
+raise r ey1 z
+rally r ae1 l iy
+ranch r ae1 n ch
+range r ey1 n jh
+rapid r ae1 p ah d
+rapid r ae1 p ih d
+raspy r ae1 s p iy
+ratio r ey1 sh iy ow
+ratty r ae1 t iy
+raven r ey1 v ah n
+rayon r ey1 ah n
+razor r ey1 z er
+reach r iy1 ch
+react r iy ae1 k t
+ready r eh1 d iy
+realm r eh1 l m
+rebar r iy1 b aa r
+rebel r eh1 b ah l
+rebel r ih b eh1 l
+recap r iy1 k ae p
+recap r ih k ae1 p
+recur r ih k er1
+recur r iy k er1
+redid r iy d ih1 d
+redux r iy1 d ah k s
+reedy r iy1 d iy
+refer r ah f er1
+refer r ih f er1
+refit r iy f ih1 t
+regal r iy1 g ah l
+reign r ey1 n
+relax r ih l ae1 k s
+relax r iy l ae1 k s
+relay r iy1 l ey
+relic r eh1 l ih k
+remit r iy m ih1 t
+renew r ih n uw1
+repay r iy p ey1
+repel r ih p eh1 l
+reply r ih p l ay1
+reply r iy p l ay1
+reset r iy s eh1 t
+reset r iy1 s eh t
+resin r eh1 z ah n
+resin r eh1 z ih n
+retro r eh1 t r ow
+retry r iy t r ay1
+reuse r iy y uw1 s
+reuse r iy y uw1 z
+revel r eh1 v ah l
+rhino r ay1 n ow
+rhyme r ay1 m
+ridge r ih1 jh
+rifle r ay1 f ah l
+right r ay1 t
+rigid r ih1 jh ah d
+rigid r ih1 jh ih d
+rigor r ih1 g er
+rinse r ih1 n s
+ripen r ay1 p ah n
+risen r ih1 z ah n
+riser r ay1 z er
+risky r ih1 s k iy
+ritzy r ih1 t s iy
+rival r ay1 v ah l
+river r ih1 v er
+roach r ow1 ch
+roast r ow1 s t
+robin r aa1 b ah n
+robin r aa1 b ih n
+robot r ow1 b aa t
+robot r ow1 b ah t
+rocky r aa1 k iy
+rodeo r ow1 d iy ow
+rogue r ow1 g
+roomy r uw1 m iy
+roost r uw1 s t
+rotor r ow1 t er
+rough r ah1 f
+round r aw1 n d
+rouse r aw1 s
+rouse r aw1 z
+route r uw1 t
+route r aw1 t
+rover r ow1 v er
+rowdy r aw1 d iy
+royal r oy1 ah l
+rugby r ah1 g b iy
+ruler r uw1 l er
+rumor r uw1 m er
+runny r ah1 n iy
+rural r uh1 r ah l
+rusty r ah1 s t iy
+saber s ey1 b er
+sadly s ae1 d l iy
+safer s ey1 f er
+saint s ey1 n t
+salad s ae1 l ah d
+salon s ah l aa1 n
+salsa s ao1 l s ah
+salty s ao1 l t iy
+salve s aa1 v
+salvo s ae1 l v ow
+sandy s ae1 n d iy
+sassy s ae1 s iy
+satin s ae1 t ah n
+sauce s ao1 s
+saucy s ao1 s iy
+sauna s ao1 n ah
+saute s ao t ey1
+saver s ey1 v er
+savor s ey1 v er
+savvy s ae1 v iy
+scald s k ao1 l d
+scale s k ey1 l
+scalp s k ae1 l p
+scant s k ae1 n t
+scare s k eh1 r
+scarf s k aa1 r f
+scary s k eh1 r iy
+scene s iy1 n
+scent s eh1 n t
+scoff s k ao1 f
+scold s k ow1 l d
+scone s k ow1 n
+scoop s k uw1 p
+scoot s k uw1 t
+scope s k ow1 p
+score s k ao1 r
+scorn s k ao1 r n
+scour s k aw1 er
+scour s k aw1 r
+scout s k aw1 t
+scowl s k aw1 l
+scram s k r ae1 m
+scrap s k r ae1 p
+screw s k r uw1
+scrub s k r ah1 b
+scuba s k uw1 b ah
+scuff s k ah1 f
+sedan s ah d ae1 n
+seedy s iy1 d iy
+segue s eh1 g
+segue s eh1 g w ey
+seize s iy1 z
+sense s eh1 n s
+sepia s iy1 p iy ah
+serum s ih1 r ah m
+serve s er1 v
+setup s eh1 t ah p
+seven s eh1 v ah n
+sever s eh1 v er
+shack sh ae1 k
+shade sh ey1 d
+shady sh ey1 d iy
+shaft sh ae1 f t
+shake sh ey1 k
+shaky sh ey1 k iy
+shale sh ey1 l
+shall sh ae1 l
+shame sh ey1 m
+shank sh ae1 ng k
+shape sh ey1 p
+shard sh aa1 r d
+share sh eh1 r
+shark sh aa1 r k
+sharp sh aa1 r p
+shave sh ey1 v
+shawl sh ao1 l
+shear sh ih1 r
+sheen sh iy1 n
+sheep sh iy1 p
+sheer sh ih1 r
+sheet sh iy1 t
+shelf sh eh1 l f
+shell sh eh1 l
+shied sh ay1 d
+shift sh ih1 f t
+shill sh ih1 l
+shine sh ay1 n
+shiny sh ay1 n iy
+shirk sh er1 k
+shirt sh er1 t
+shock sh aa1 k
+shone sh ow1 n
+shook sh uh1 k
+shoot sh uw1 t
+shore sh ao1 r
+shorn sh ao1 r n
+short sh ao1 r t
+shout sh aw1 t
+shove sh ah1 v
+shown sh ow1 n
+showy sh ow1 iy
+shred sh r eh1 d
+shrub sh r ah1 b
+shrug sh r ah1 g
+shuck sh ah1 k
+shunt sh ah1 n t
+shyly sh ay1 l iy
+siege s iy1 jh
+sieve s ih1 v
+sight s ay1 t
+sigma s ih1 g m ah
+silky s ih1 l k iy
+silly s ih1 l iy
+since s ih1 n s
+singe s ih1 n jh
+sinus s ay1 n ah s
+siren s ay1 r ah n
+sissy s ih1 s iy
+sitar s ih t aa1 r
+sixth s ih1 k s th
+sixty s ih1 k s t iy
+skate s k ey1 t
+skier s k ay1 r
+skier s k iy1 er
+skiff s k ih1 f
+skill s k ih1 l
+skimp s k ih1 m p
+skirt s k er1 t
+skulk s k ah1 l k
+skull s k ah1 l
+skunk s k ah1 ng k
+slack s l ae1 k
+slain s l ey1 n
+slang s l ae1 ng
+slant s l ae1 n t
+slash s l ae1 sh
+slate s l ey1 t
+slave s l ey1 v
+sleek s l iy1 k
+sleep s l iy1 p
+sleet s l iy1 t
+slept s l eh1 p t
+slice s l ay1 s
+slick s l ih1 k
+slide s l ay1 d
+slime s l ay1 m
+slimy s l ay1 m iy
+sling s l ih1 ng
+slope s l ow1 p
+slosh s l aa1 sh
+sloth s l ow1 th
+slump s l ah1 m p
+slung s l ah1 ng
+slurp s l er1 p
+slush s l ah1 sh
+slyly s l ay1 l iy
+smack s m ae1 k
+small s m ao1 l
+smart s m aa1 r t
+smash s m ae1 sh
+smear s m ih1 r
+smell s m eh1 l
+smelt s m eh1 l t
+smile s m ay1 l
+smirk s m er1 k
+smith s m ih1 th
+smock s m aa1 k
+smoke s m ow1 k
+smoky s m ow1 k iy
+snack s n ae1 k
+snafu s n ae1 f uw
+snail s n ey1 l
+snake s n ey1 k
+snare s n eh1 r
+snarl s n aa1 r l
+sneak s n iy1 k
+sneer s n ih1 r
+snide s n ay1 d
+sniff s n ih1 f
+snipe s n ay1 p
+snoop s n uw1 p
+snore s n ao1 r
+snort s n ao1 r t
+snout s n aw1 t
+snowy s n ow1 iy
+snuck s n ah1 k
+snuff s n ah1 f
+soapy s ow1 p iy
+sober s ow1 b er
+soggy s aa1 g iy
+solar s ow1 l er
+solid s aa1 l ah d
+solve s aa1 l v
+sonar s ow1 n aa r
+sonic s aa1 n ih k
+sooty s uw1 t iy
+sorry s aa1 r iy
+sound s aw1 n d
+soupy s uw1 p iy
+south s aw1 th
+space s p ey1 s
+spade s p ey1 d
+spank s p ae1 ng k
+spare s p eh1 r
+spark s p aa1 r k
+spasm s p ae1 z ah m
+spate s p ey1 t
+spawn s p aa1 n
+spawn s p ao1 n
+speak s p iy1 k
+spear s p ih1 r
+speck s p eh1 k
+speed s p iy1 d
+spell s p eh1 l
+spend s p eh1 n d
+spent s p eh1 n t
+spice s p ay1 s
+spicy s p ay1 s iy
+spied s p ay1 d
+spike s p ay1 k
+spiky s p ay1 k iy
+spill s p ih1 l
+spine s p ay1 n
+spire s p ay1 r
+spite s p ay1 t
+splat s p l ae1 t
+split s p l ih1 t
+spoil s p oy1 l
+spoke s p ow1 k
+spoof s p uw1 f
+spook s p uw1 k
+spool s p uw1 l
+spoon s p uw1 n
+spore s p ao1 r
+sport s p ao1 r t
+spout s p aw1 t
+spray s p r ey1
+spree s p r iy1
+spurn s p er1 n
+spurt s p er1 t
+squad s k w aa1 d
+squat s k w aa1 t
+squid s k w ih1 d
+stack s t ae1 k
+staff s t ae1 f
+stage s t ey1 jh
+stain s t ey1 n
+stair s t eh1 r
+stake s t ey1 k
+stale s t ey1 l
+stalk s t ao1 k
+stall s t ao1 l
+stamp s t ae1 m p
+stand s t ae1 n d
+stank s t ae1 ng k
+stare s t eh1 r
+stark s t aa1 r k
+start s t aa1 r t
+stash s t ae1 sh
+state s t ey1 t
+stead s t eh1 d
+steak s t ey1 k
+steal s t iy1 l
+steam s t iy1 m
+steed s t iy1 d
+steel s t iy1 l
+steep s t iy1 p
+steer s t ih1 r
+stein s t ay1 n
+stern s t er1 n
+stick s t ih1 k
+stiff s t ih1 f
+still s t ih1 l
+stilt s t ih1 l t
+sting s t ih1 ng
+stink s t ih1 ng k
+stint s t ih1 n t
+stock s t aa1 k
+stoic s t ow1 ih k
+stoke s t ow1 k
+stole s t ow1 l
+stomp s t aa1 m p
+stone s t ow1 n
+stony s t ow1 n iy
+stood s t uh1 d
+stool s t uw1 l
+stoop s t uw1 p
+store s t ao1 r
+stork s t ao1 r k
+storm s t ao1 r m
+story s t ao1 r iy
+stout s t aw1 t
+stove s t ow1 v
+strap s t r ae1 p
+straw s t r ao1
+stray s t r ey1
+strip s t r ih1 p
+strut s t r ah1 t
+stuck s t ah1 k
+study s t ah1 d iy
+stuff s t ah1 f
+stump s t ah1 m p
+stung s t ah1 ng
+stunk s t ah1 ng k
+stunt s t ah1 n t
+style s t ay1 l
+suave s w aa1 v
+suede s w ey1 d
+sugar sh uh1 g er
+suite s w iy1 t
+sully s ah1 l iy
+sunny s ah1 n iy
+super s uw1 p er
+surge s er1 jh
+surly s er1 l iy
+sushi s uw1 sh iy
+swamp s w aa1 m p
+swamp s w ao1 m p
+swarm s w ao1 r m
+swath s w aa1 th
+swear s w eh1 r
+sweat s w eh1 t
+sweep s w iy1 p
+sweet s w iy1 t
+swell s w eh1 l
+swept s w eh1 p t
+swift s w ih1 f t
+swill s w ih1 l
+swine s w ay1 n
+swing s w ih1 ng
+swipe s w ay1 p
+swirl s w er1 l
+swish s w ih1 sh
+swoon s w uw1 n
+swoop s w uw1 p
+sword s ao1 r d
+swore s w ao1 r
+sworn s w ao1 r n
+swung s w ah1 ng
+syrup s er1 ah p
+syrup s ih1 r ah p
+tabby t ae1 b iy
+table t ey1 b ah l
+taboo t ae b uw1
+tacit t ae1 s ih t
+tacky t ae1 k iy
+taint t ey1 n t
+taken t ey1 k ah n
+taker t ey1 k er
+tally t ae1 l iy
+talon t ae1 l ah n
+tango t ae1 ng g ow
+taper t ey1 p er
+tardy t aa1 r d iy
+tarot t ae r ow1
+taste t ey1 s t
+tasty t ey1 s t iy
+tater t ey1 t er
+taunt t ao1 n t
+teach t iy1 ch
+teary t ih1 r iy
+tease t iy1 z
+teddy t eh1 d iy
+teeny t iy1 n iy
+teeth t iy1 th
+tempo t eh1 m p ow
+tempt t eh1 m p t
+tenet t eh1 n ah t
+tenor t eh1 n er
+tense t eh1 n s
+tenth t eh1 n th
+tepid t eh1 p ih d
+terse t er1 s
+testy t eh1 s t iy
+thank th ae1 ng k
+theft th eh1 f t
+their dh eh1 r
+theme th iy1 m
+there dh eh1 r
+these dh iy1 z
+theta th ey1 t ah
+thick th ih1 k
+thief th iy1 f
+thigh th ay1
+thing th ih1 ng
+think th ih1 ng k
+third th er1 d
+thorn th ao1 r n
+those dh ow1 z
+three th r iy1
+threw th r uw1
+throb th r aa1 b
+throw th r ow1
+thumb th ah1 m
+thump th ah1 m p
+thunk th ah1 n k
+thyme th ay1 m
+tiara t iy aa1 r ah
+tidal t ay1 d ah l
+tiger t ay1 g er
+tight t ay1 t
+tilde t ih1 l d ah
+timer t ay1 m er
+timid t ih1 m ih d
+tinge t ih1 n jh
+tipsy t ih1 p s iy
+titan t ay1 t ah n
+tithe t ay1 dh
+title t ay1 t ah l
+tizzy t ih1 z iy
+toast t ow1 s t
+today t ah d ey1
+today t uw d ey1
+token t ow1 k ah n
+tonal t ow1 n ah l
+toner t ow1 n er
+tonic t aa1 n ih k
+tooth t uw1 th
+topaz t ow1 p ae z
+topic t aa1 p ih k
+torch t ao1 r ch
+torso t ao1 r s ow
+total t ow1 t ah l
+totem t ow1 t ah m
+touch t ah1 ch
+tough t ah1 f
+towel t aw1 ah l
+towel t aw1 l
+tower t aw1 er
+toxic t aa1 k s ih k
+toxin t aa1 k s ah n
+trace t r ey1 s
+track t r ae1 k
+tract t r ae1 k t
+trade t r ey1 d
+trail t r ey1 l
+train t r ey1 n
+trait t r ey1 t
+tramp t r ae1 m p
+trash t r ae1 sh
+tread t r eh1 d
+treat t r iy1 t
+trend t r eh1 n d
+trial t r ay1 ah l
+trial t r ay1 l
+tribe t r ay1 b
+trick t r ih1 k
+tried t r ay1 d
+trill t r ih1 l
+troll t r ow1 l
+troop t r uw1 p
+trout t r aw1 t
+trove t r ow1 v
+truce t r uw1 s
+truck t r ah1 k
+truly t r uw1 l iy
+trump t r ah1 m p
+trunk t r ah1 ng k
+trust t r ah1 s t
+truth t r uw1 th
+tuber t uw1 b er
+tulip t uw1 l ah p
+tummy t ah1 m iy
+tumor t uw1 m er
+tuner t uw1 n er
+tunic t uw1 n ih k
+turbo t er1 b ow
+tutor t uw1 t er
+tweak t w iy1 k
+tweed t w iy1 d
+tween t w iy1 n
+tweet t w iy1 t
+twice t w ay1 s
+twine t w ay1 n
+twirl t w er1 l
+twist t w ih1 s t
+ulcer ah1 l s er
+ultra ah1 l t r ah
+unbox ah n b ao1 k s
+uncle ah1 ng k ah l
+uncut ah n k ah1 t
+under ah1 n d er
+undid ah n d ih1 d
+undue ah n d uw1
+unfit ah n f ih1 t
+unify y uw1 n ah f ay
+union y uw1 n y ah n
+unite y uw1 n ay t
+unity y uw1 n ah t iy
+unity y uw1 n ih t iy
+untie ah n t ay1
+until ah n t ih1 l
+unwed ah n w eh1 d
+unzip ah n z ih1 p
+upper ah1 p er
+upset ah p s eh1 t
+upset ah1 p s eh t
+urban er1 b ah n
+urine y er1 ah n
+urine y uh1 r ah n
+usage y uw1 s ah jh
+usage y uw1 s ih jh
+usher ah1 sh er
+usual y uw1 zh ah w ah l
+usual y uw1 zh uw ah l
+usurp y uw s er1 p
+usury y uw1 zh er iy
+usury y uw1 z er iy
+utter ah1 t er
+vague v ey1 g
+valet v ae l ey1
+valid v ae1 l ih d
+valor v ae1 l er
+value v ae1 l y uw
+valve v ae1 l v
+vapid v ae1 p ih d
+vapor v ey1 p er
+vault v ao1 l t
+vegan v eh1 g ah n
+venom v eh1 n ah m
+venue v eh1 n y uw
+verge v er1 jh
+verse v er1 s
+vicar v ih1 k er
+video v ih1 d iy ow
+vigil v ih1 jh ah l
+vigor v ih1 g er
+villa v ih1 l ah
+vinyl v ay1 n ah l
+viola v ay ow1 l ah
+viola v iy ow1 l ah
+viper v ay1 p er
+viral v ay1 r ah l
+virus v ay1 r ah s
+visit v ih1 z ih t
+visor v ay1 z er
+vista v ih1 s t ah
+vital v ay1 t ah l
+vivid v ih1 v ah d
+vivid v ih1 v ih d
+vixen v ih1 k s ih n
+vocal v ow1 k ah l
+vodka v aa1 d k ah
+vogue v ow1 g
+voice v oy1 s
+voila v w aa l aa1
+vomit v aa1 m ah t
+voter v ow1 t er
+vouch v aw1 ch
+vowel v aw1 ah l
+vroom v r uw1 m
+wacko w ae1 k ow
+wacky w ae1 k iy
+wafer w ey1 f er
+wager w ey1 jh er
+wagon w ae1 g ah n
+waist w ey1 s t
+waive w ey1 v
+waken w ey1 k ah n
+waltz w ao1 l t s
+waltz w ao1 l s
+waste w ey1 s t
+watch w aa1 ch
+watch w ao1 ch
+water w ao1 t er
+waver w ey1 v er
+weary w ih1 r iy
+weave w iy1 v
+wedge w eh1 jh
+weedy w iy1 d iy
+weigh w ey1
+weird w ih1 r d
+whack w ae1 k
+whack hh w ae1 k
+whale w ey1 l
+whale hh w ey1 l
+wharf w ao1 r f
+wharf hh w ao1 r f
+wheat w iy1 t
+wheat hh w iy1 t
+wheel w iy1 l
+wheel hh w iy1 l
+where w eh1 r
+where hh w eh1 r
+which w ih1 ch
+which hh w ih1 ch
+whiff w ih1 f
+whiff hh w ih1 f
+while w ay1 l
+while hh w ay1 l
+whine w ay1 n
+whine hh w ay1 n
+whiny w ay1 n iy
+whiny hh w ay1 n iy
+whirl w er1 l
+whirl hh w er1 l
+whisk w ih1 s k
+whisk hh w ih1 s k
+white w ay1 t
+white hh w ay1 t
+whole hh ow1 l
+whoop w uw1 p
+whoop hh w uw1 p
+whose hh uw1 z
+widen w ay1 d ah n
+wider w ay1 d er
+widow w ih1 d ow
+width w ih1 d th
+wield w iy1 l d
+wimpy w ih1 m p iy
+wince w ih1 n s
+windy w ih1 n d iy
+windy w ay1 n d iy
+wiper w ay1 p er
+wiser w ay1 z er
+wispy w ih1 s p iy
+witch w ih1 ch
+witty w ih1 t iy
+woman w uh1 m ah n
+women w ih1 m ah n
+woozy w uw1 z iy
+wordy w er1 d iy
+world w er1 l d
+worry w er1 iy
+worse w er1 s
+worst w er1 s t
+worth w er1 th
+would w uh1 d
+wound w aw1 n d
+wound w uw1 n d
+woven w ow1 v ah n
+wrath r ae1 th
+wreak r iy1 k
+wreck r eh1 k
+wring r ih1 ng
+wrist r ih1 s t
+write r ay1 t
+wrong r ao1 ng
+wrote r ow1 t
+wrung r ah1 ng
+wryly r ay1 l iy
+xerox z ih1 r aa k s
+yacht y aa1 t
+yahoo y aa1 hh uw
+yearn y er1 n
+yeast y iy1 s t
+yield y iy1 l d
+yodel y ow1 d ah l
+young y ah1 ng
+youth y uw1 th
+yucky y ah1 k iy
+yummy y ah1 m iy
+zebra z iy1 b r ah
+zilch z ih1 l ch
+zippy z ih1 p iy

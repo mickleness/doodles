@@ -21,8 +21,6 @@
 			background: #c0c0c0;
 			border: 3px outset #e8e8e8;
 		}
-		h1 { margin: 0; padding: 1.25rem 1rem; background: #000; }
-		h1 canvas { width: 100%; max-width: 287px; margin: 0 auto; }
 		main { padding: 0.5rem 1.25rem 1.25rem; }
 		.welcome { text-align: center; }
 		.project {
@@ -72,9 +70,9 @@
 </head>
 <body>
 	<div class="window">
-		<h1><canvas data-art="title" role="img" aria-label="Doodles"></canvas></h1>
 		<main>
-			<p class="welcome">Hi! Welcome to my webpage of little random side projects. <a id="email" href="#">Email me</a> if you have any questions.</p>
+			<p class="welcome">Hi! Welcome to my webpage of little random side projects.</p>
+			<p class="welcome"><a id="email" href="#">Email me</a> if you have any questions.</p>
 			<div class="project">
 				<img src="rollover/images/icon.png" alt="">
 				<p><a href="rollover/">Rollover</a> is a challenging Wordle / Quordle variation.</p>
@@ -106,7 +104,7 @@
 		// Pixel art: each character is one pixel, looked up in COLORS. "." is transparent.
 		const COLORS = {
 			K: "#000000", W: "#ffffff", g: "#888888", S: "#f0b080", O: "#ff6600",
-			B: "#2244cc", H: "#7a4a1a", D: "#5a3510", Y: "#ffcc00"
+			B: "#2244cc", H: "#7a4a1a", D: "#5a3510"
 		};
 		const ART = {
 			worker: sideBySide([
@@ -139,25 +137,11 @@
 				".BB.BB..........",
 				".BB.BB.......DD.",
 				".KKKKKK.....DDD."
-			]),
-			title: title("DOODLES")
+			])
 		};
 
 		function sideBySide(a, b) {
 			return a.map((row, i) => row + b[i]);
-		}
-
-		// Blocky 5x7 letters
-		function title(word) {
-			const font = {
-				D: ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."],
-				O: [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
-				L: ["#....", "#....", "#....", "#....", "#....", "#....", "#####"],
-				E: ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
-				S: [".####", "#....", "#....", ".###.", "....#", "....#", "####."]
-			};
-			return font.D.map((_, y) => [...word]
-				.map(c => font[c][y].replaceAll("#", "Y")).join("."));
 		}
 
 		for (const canvas of document.querySelectorAll("canvas[data-art]")) {

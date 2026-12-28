@@ -5,19 +5,163 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Doodles</title>
 	<style>
-		:root { color-scheme: light dark; }
+		* { box-sizing: border-box; }
 		body {
-			max-width: 36rem;
-			margin: 3rem auto;
-			padding: 0 1.25rem;
-			font: 1.125rem/1.6 system-ui, sans-serif;
+			margin: 0;
+			padding: 2rem 1rem;
+			color: #000;
+			/* a tiled starfield */
+			background: #000033 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' shape-rendering='crispEdges'%3E%3Cg fill='%23fff'%3E%3Cpath d='M20 28h4v4h-4zM112 12h2v2h-2zM68 76h2v2h-2zM140 100h2v2h-2zM36 132h2v2h-2zM92 140h2v2h-2z'/%3E%3C/g%3E%3Cpath fill='%2366f' d='M52 44h2v2h-2zM8 92h2v2h-2zM120 60h4v4h-4zM74 112h2v2h-2z'/%3E%3Cpath fill='%23ff6' d='M88 36h2v2h-2zM16 60h2v2h-2zM128 144h4v4h-4z'/%3E%3C/svg%3E");
+			font: 1rem/1.5 Verdana, Geneva, Tahoma, sans-serif;
+		}
+		canvas { display: block; image-rendering: pixelated; }
+		.window {
+			max-width: 40rem;
+			margin: 0 auto;
+			background: #c0c0c0;
+			border: 3px outset #e8e8e8;
+		}
+		h1 { margin: 0; padding: 1.25rem 1rem; background: #000; }
+		h1 canvas { width: 100%; max-width: 287px; margin: 0 auto; }
+		main { padding: 0.5rem 1.25rem 1.25rem; }
+		.welcome { text-align: center; }
+		.project {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+			margin: 0.75rem 0;
+			padding: 0.75rem;
+			background: #fff;
+			border: 2px inset #e8e8e8;
+		}
+		.project img { flex: none; width: 72px; height: 72px; }
+		.project p { margin: 0; }
+		.game { flex-direction: column; text-align: center; }
+		.game img { width: 220px; height: auto; }
+		a { color: #0000ee; font-weight: bold; }
+		a:visited { color: #551a8b; }
+		a:hover { color: #d00000; }
+
+		.stripes {
+			height: 10px;
+			background: repeating-linear-gradient(-45deg, #000 0 10px, #ffcc00 10px 20px);
+		}
+		.construction {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 1rem;
+			padding: 0.75rem;
+		}
+		.construction p {
+			margin: 0;
+			font-size: 0.875rem;
+			font-weight: bold;
+		}
+		/* two frames side by side; steps() flips between them */
+		.worker { flex: none; width: 48px; height: 42px; overflow: hidden; }
+		.worker canvas { width: 96px; height: 42px; animation: dig 1s steps(2) infinite; }
+		@keyframes dig { to { transform: translateX(-100%); } }
+
+		@media (prefers-reduced-motion: reduce) {
+			.worker canvas { animation: none; }
 		}
 	</style>
 </head>
 <body>
-	<p>Hi! Welcome to my webpage of little random side projects.</p>
-	<p><a href="rollover/">Rollover</a> is a challenging Wordle / Quordle variation.</p>
-	<p><a href="spare-parts/">Spare Parts</a> is a daily word puzzle where you add letter tiles to make new words.</p>
-	<p><a href="https://mickleness.github.io/monster-generator/">Monster Generator</a> creates simple monster images.</p>
+	<div class="window">
+		<h1><canvas data-art="title" role="img" aria-label="Doodles"></canvas></h1>
+		<main>
+			<p class="welcome">Hi! Welcome to my webpage of little random side projects.</p>
+			<div class="project game">
+				<img src="rollover/images/icon.png" alt="">
+				<p><a href="rollover/">Rollover</a> is a challenging Wordle / Quordle variation.</p>
+			</div>
+			<div class="project game">
+				<img src="spare-parts/images/icon.png" alt="">
+				<p><a href="spare-parts/">Spare Parts</a> is a daily word puzzle where you add letter tiles to make new words.</p>
+			</div>
+			<div class="project">
+				<img src="images/monster-generator.png" alt="">
+				<p><a href="https://mickleness.github.io/monster-generator/">Monster Generator</a> creates simple monster images.</p>
+			</div>
+		</main>
+		<div class="stripes"></div>
+		<div class="construction">
+			<div class="worker" aria-hidden="true"><canvas data-art="worker"></canvas></div>
+			<p>Under Construction</p>
+		</div>
+	</div>
+
+	<script>
+		// Pixel art: each character is one pixel, looked up in COLORS. "." is transparent.
+		const COLORS = {
+			K: "#000000", W: "#ffffff", g: "#888888", S: "#f0b080", O: "#ff6600",
+			B: "#2244cc", H: "#7a4a1a", D: "#5a3510", Y: "#ffcc00"
+		};
+		const ART = {
+			worker: sideBySide([
+				"....WWWW........",
+				"...WWWWWW.......",
+				"...WWWWWWW......",
+				"...SSSKS........",
+				"...SSSSS........",
+				"..OOOOO.........",
+				"..OOWOOSS.......",
+				"..OOWOO.HS......",
+				"..OOOOO..H......",
+				"..BBBBB...H.....",
+				"..BB.BB....H....",
+				"..BB.BB....gg.D.",
+				"..BB.BB....ggDDD",
+				"..KKKKKK...gDDDD"
+			], [
+				"....WWWW.....DD.",
+				"...WWWWWW...gDD.",
+				"...WWWWWWW..gg..",
+				"...SSSKS...H....",
+				"...SSSSS..H.....",
+				"..OOOOO..HS.....",
+				"..OOWOOSSH......",
+				"..OOWOO.H.......",
+				"..OOOOO.........",
+				"..BBBBB.........",
+				"..BB.BB.........",
+				"..BB.BB.........",
+				"..BB.BB.......DD",
+				"..KKKKKK.....DDD"
+			]),
+			title: title("DOODLES")
+		};
+
+		function sideBySide(a, b) {
+			return a.map((row, i) => row + b[i]);
+		}
+
+		// Blocky 5x7 letters
+		function title(word) {
+			const font = {
+				D: ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."],
+				O: [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+				L: ["#....", "#....", "#....", "#....", "#....", "#....", "#####"],
+				E: ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
+				S: [".####", "#....", "#....", ".###.", "....#", "....#", "####."]
+			};
+			return font.D.map((_, y) => [...word]
+				.map(c => font[c][y].replaceAll("#", "Y")).join("."));
+		}
+
+		for (const canvas of document.querySelectorAll("canvas[data-art]")) {
+			const rows = ART[canvas.dataset.art];
+			canvas.width = rows[0].length;
+			canvas.height = rows.length;
+			const g = canvas.getContext("2d");
+			rows.forEach((row, y) => [...row].forEach((c, x) => {
+				if (c === ".") return;
+				g.fillStyle = COLORS[c];
+				g.fillRect(x, y, 1, 1);
+			}));
+		}
+	</script>
 </body>
 </html>

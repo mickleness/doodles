@@ -194,7 +194,6 @@ dialog ul { margin: -8px 0 0; padding-left: 22px; }
 dialog [data-close] { align-self: flex-end; min-width: 76px; height: 40px; }
 #about { text-align: center; }
 #menu button, #menu .button { align-self: stretch; width: 220px; height: 48px; font-size: 20px; }
-#about a { color: #6CB6FF; }
 #email { all: unset; color: #6CB6FF; text-decoration: underline; cursor: pointer; }
 #email:focus-visible { outline: 2px solid white; }
 

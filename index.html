@@ -27,17 +27,19 @@
 		.welcome { text-align: center; }
 		.project {
 			display: flex;
+			flex-direction: column;
 			align-items: center;
 			gap: 1rem;
 			margin: 0.75rem 0;
 			padding: 0.75rem;
 			background: #fff;
 			border: 2px inset #e8e8e8;
+			text-align: center;
 		}
-		.project img { flex: none; width: 72px; height: 72px; }
+		.project img { width: 220px; height: auto; }
+		.monsters { display: flex; align-items: flex-end; justify-content: space-evenly; width: 100%; }
+		.project .monsters img { width: auto; height: min(118px, 19vw); }
 		.project p { margin: 0; }
-		.game { flex-direction: column; text-align: center; }
-		.game img { width: 220px; height: auto; }
 		a { color: #0000ee; font-weight: bold; }
 		a:visited { color: #551a8b; }
 		a:hover { color: #d00000; }
@@ -72,17 +74,21 @@
 	<div class="window">
 		<h1><canvas data-art="title" role="img" aria-label="Doodles"></canvas></h1>
 		<main>
-			<p class="welcome">Hi! Welcome to my webpage of little random side projects.</p>
-			<div class="project game">
+			<p class="welcome">Hi! Welcome to my webpage of little random side projects. <a id="email" href="#">Email me</a> if you have any questions.</p>
+			<div class="project">
 				<img src="rollover/images/icon.png" alt="">
 				<p><a href="rollover/">Rollover</a> is a challenging Wordle / Quordle variation.</p>
 			</div>
-			<div class="project game">
+			<div class="project">
 				<img src="spare-parts/images/icon.png" alt="">
 				<p><a href="spare-parts/">Spare Parts</a> is a daily word puzzle where you add letter tiles to make new words.</p>
 			</div>
 			<div class="project">
-				<img src="images/monster-generator.png" alt="">
+				<div class="monsters">
+					<img src="images/monster-yellow.png" alt="">
+					<img src="images/monster-teal.png" alt="">
+					<img src="images/monster-green.png" alt="">
+				</div>
 				<p><a href="https://mickleness.github.io/monster-generator/">Monster Generator</a> creates simple monster images.</p>
 			</div>
 		</main>
@@ -94,6 +100,9 @@
 	</div>
 
 	<script>
+		// The address is assembled here, as it is in the games, to hide it from simple spam bots
+		document.getElementById("email").href = `mailto:${["jeremy.wood", "mac.com"].join("@")}`;
+
 		// Pixel art: each character is one pixel, looked up in COLORS. "." is transparent.
 		const COLORS = {
 			K: "#000000", W: "#ffffff", g: "#888888", S: "#f0b080", O: "#ff6600",
@@ -101,35 +110,35 @@
 		};
 		const ART = {
 			worker: sideBySide([
-				"....WWWW........",
-				"...WWWWWW.......",
-				"...WWWWWWW......",
-				"...SSSKS........",
-				"...SSSSS........",
-				"..OOOOO.........",
-				"..OOWOOSS.......",
-				"..OOWOO.HS......",
-				"..OOOOO..H......",
-				"..BBBBB...H.....",
-				"..BB.BB....H....",
-				"..BB.BB....gg.D.",
-				"..BB.BB....ggDDD",
-				"..KKKKKK...gDDDD"
+				"...WWWW.........",
+				"..WWWWWW........",
+				"..WWWWWWW.......",
+				"..SSSKS.........",
+				"..SSSSS.........",
+				".OOOOO..........",
+				".OOWOOSS........",
+				".OOWOO.HS.......",
+				".OOOOO..H.......",
+				".BBBBB...H......",
+				".BB.BB....H.....",
+				".BB.BB....gg.D..",
+				".BB.BB....ggDDD.",
+				".KKKKKK...gDDDD."
 			], [
-				"....WWWW.....DD.",
-				"...WWWWWW...gDD.",
-				"...WWWWWWW..gg..",
-				"...SSSKS...H....",
-				"...SSSSS..H.....",
-				"..OOOOO..HS.....",
-				"..OOWOOSSH......",
-				"..OOWOO.H.......",
-				"..OOOOO.........",
-				"..BBBBB.........",
-				"..BB.BB.........",
-				"..BB.BB.........",
-				"..BB.BB.......DD",
-				"..KKKKKK.....DDD"
+				"...WWWW.....DD..",
+				"..WWWWWW...gDD..",
+				"..WWWWWWW..gg...",
+				"..SSSKS...H.....",
+				"..SSSSS..H......",
+				".OOOOO..HS......",
+				".OOWOOSSH.......",
+				".OOWOO.H........",
+				".OOOOO..........",
+				".BBBBB..........",
+				".BB.BB..........",
+				".BB.BB..........",
+				".BB.BB.......DD.",
+				".KKKKKK.....DDD."
 			]),
 			title: title("DOODLES")
 		};

@@ -8,7 +8,7 @@
 #
 # Put the contents of the folder on any web host, or upload the zip to itch.io. It also
 # works without a host: open index.html. It never contacts another site,
-# but it has links to the other games.
+# but it has a link to the home page, which lists the other games.
 #
 # It shares its version (VERSION in RolloverApp.java), word lists, fonts and pictures with
 # the Java version.

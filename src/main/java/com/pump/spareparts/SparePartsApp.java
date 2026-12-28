@@ -31,7 +31,7 @@ import com.pump.rollover.Logo;
 public class SparePartsApp extends JFrame {
 	private static final long serialVersionUID = 1L;
 
-	private static final String VERSION = "0.1";
+	private static final String VERSION = "0.2";
 
 	/** "cmudict-LICENSE.txt" has the whole notice. */
 	private static final String ATTRIBUTION = """

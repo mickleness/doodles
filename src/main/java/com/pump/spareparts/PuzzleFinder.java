@@ -27,7 +27,10 @@ import com.pump.words.WordList;
  * twice, but never to make the same change again. Different sets have nothing to do with
  * each other, so use a different seed for each one.
  * <p>
- * Usage: PuzzleFinder --build seconds seed, or PuzzleFinder --check file
+ * New letters that are side by side are easier to spot, so the last argument of --build is how
+ * many words in each puzzle can have those: 0, 1 or 2. Fewer means a smaller set.
+ * <p>
+ * Usage: PuzzleFinder --build seconds seed maxAdjacent, or PuzzleFinder --check file
  */
 public class PuzzleFinder {
 	private static final int LENGTH = SparePartsPuzzle.WORD_LENGTH;
@@ -40,17 +43,19 @@ public class PuzzleFinder {
 	public static void main(String[] args) throws IOException {
 		if (args.length == 2 && args[0].equals("--check")) {
 			check(Path.of(args[1]));
-		} else if (args.length == 3 && args[0].equals("--build")) {
-			PuzzleFinder finder = new PuzzleFinder(new Random(Long.parseLong(args[2])));
+		} else if (args.length == 4 && args[0].equals("--build")) {
+			PuzzleFinder finder = new PuzzleFinder(new Random(Long.parseLong(args[2])),
+					Integer.parseInt(args[3]));
 			finder.build(Double.parseDouble(args[1])).forEach(System.out::println);
 		} else {
-			System.err.println("usage: PuzzleFinder --build seconds seed, or PuzzleFinder --check file");
+			System.err.println("usage: PuzzleFinder --build seconds seed maxAdjacent, or PuzzleFinder --check file");
 			System.exit(1);
 		}
 	}
 
 	/** One familiar word that turns into another, and whether the vowel pattern changes. */
-	private record Change(int word, int answer, String text, boolean soundsDifferent) {
+	private record Change(int word, int answer, String text, boolean soundsDifferent,
+			boolean adjacent) {
 		/** The same for a change and its reverse. */
 		long key() {
 			return Math.min(word, answer) * 100_000L + Math.max(word, answer);
@@ -61,6 +66,8 @@ public class PuzzleFinder {
 	}
 
 	private final Random random;
+	/** The most words in a puzzle that can have two new letters side by side. */
+	private final int maxAdjacent;
 	/** The familiar words, in lower case. */
 	private final List<String> words = WordList.getAnswers().stream().map(String::toLowerCase).toList();
 	/** How many real words putting a letter, or two letters, on each word can make. */
@@ -76,8 +83,9 @@ public class PuzzleFinder {
 	private final Map<Long, Candidate> userOfChange = new HashMap<>();
 	private final Candidate[] userOfSource = new Candidate[words.size()];
 
-	private PuzzleFinder(Random random) {
+	private PuzzleFinder(Random random, int maxAdjacent) {
 		this.random = random;
+		this.maxAdjacent = maxAdjacent;
 		Map<String, Integer> indices = new HashMap<>();
 		for (int i = 0; i < words.size(); i++) {
 			indices.put(words.get(i), i);
@@ -119,8 +127,15 @@ public class PuzzleFinder {
 					text.setCharAt(c, Character.toUpperCase(result.charAt(c)));
 			}
 			(count == 1 ? oneLetterChanges : twoLetterChanges).get(key).add(new Change(index, indices.get(result),
-					text.toString(), Pronunciations.isVowelPatternDifferent(word, result)));
+					text.toString(), Pronunciations.isVowelPatternDifferent(word, result),
+					hasAdjacentLetters(text.toString())));
 		}
+	}
+
+	/** Whether an answer has two new letters side by side. */
+	private static boolean hasAdjacentLetters(String answer) {
+		return IntStream.range(1, LENGTH)
+				.anyMatch(i -> Character.isUpperCase(answer.charAt(i - 1)) && Character.isUpperCase(answer.charAt(i)));
 	}
 
 	private static int getPair(int letter1, int letter2) {
@@ -190,6 +205,7 @@ public class PuzzleFinder {
 				twoLetterChanges.get(getPair(text.charAt(split[3]) - 'a', text.charAt(split[4]) - 'a')));
 		Change[] changes = new Change[3];
 		boolean soundsDifferent = false;
+		int adjacentCount = 0;
 		for (int i = 0; i < 3; i++) {
 			List<Change> list = options.get(i);
 			if (list.isEmpty())
@@ -197,12 +213,18 @@ public class PuzzleFinder {
 			int bestCost = Integer.MAX_VALUE;
 			for (int attempt = random.nextInt(1, 7); attempt > 0; attempt--) {
 				Change change = list.get(random.nextInt(list.size()));
+				if (change.adjacent && adjacentCount == maxAdjacent)
+					continue;
 				int cost = getCost(change.word) + getCost(change.answer) + (userOfChange.containsKey(change.key()) ? 3 : 0);
 				if (cost < bestCost) {
 					changes[i] = change;
 					bestCost = cost;
 				}
 			}
+			if (changes[i] == null)
+				return null;
+			if (changes[i].adjacent)
+				adjacentCount++;
 			if (SparePartsPuzzle.isFinalYMoved(text, changes[i].text))
 				return null;
 			soundsDifferent |= changes[i].soundsDifferent;
@@ -385,6 +407,11 @@ public class PuzzleFinder {
 				problems++;
 			}
 		}
+		int[] adjacentCounts = new int[4];
+		for (SparePartsPuzzle puzzle : puzzles)
+			adjacentCounts[(int) puzzle.answers().stream().filter(PuzzleFinder::hasAdjacentLetters).count()]++;
+		System.out.printf("Puzzles with 0, 1 and 2 words that have new letters side by side: %d, %d, %d%n",
+				adjacentCounts[0], adjacentCounts[1], adjacentCounts[2]);
 		System.out.println(puzzles.size() + " puzzles, " + problems + " with problems");
 		if (problems > 0)
 			System.exit(1);

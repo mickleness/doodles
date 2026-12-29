@@ -474,7 +474,7 @@ class SparePartsBoard extends JComponent {
 	 * Paint a tile that looks slightly raised: a flat face, and four sloped edges that meet at
 	 * 45 degree angles. The light comes from the top left.
 	 */
-	private static void paintTile(Graphics2D g, char letter, Rectangle2D r, Color color) {
+	static void paintTile(Graphics2D g, char letter, Rectangle2D r, Color color) {
 		double scale = r.getWidth() / TILE_SIZE;
 		double bevel = BEVEL * scale;
 		Shape tile = new RoundRectangle2D.Double(r.getX(), r.getY(), r.getWidth(), r.getHeight(), ARC * scale, ARC * scale);
@@ -516,7 +516,7 @@ class SparePartsBoard extends JComponent {
 				(int) Math.round(a.getBlue() + (b.getBlue() - a.getBlue()) * amount));
 	}
 
-	private static void paintOutline(Graphics2D g, Rectangle2D r, Color color, float width) {
+	static void paintOutline(Graphics2D g, Rectangle2D r, Color color, float width) {
 		g.setColor(color);
 		g.setStroke(new BasicStroke(width));
 		g.draw(new RoundRectangle2D.Double(r.getX() + width / 2, r.getY() + width / 2, r.getWidth() - width,

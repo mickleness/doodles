@@ -84,9 +84,11 @@ public class SparePartsApp extends JFrame {
 	private final CardLayout cards = new CardLayout();
 	private final JPanel content = new JPanel(cards);
 	private final SparePartsStartPanel startPanel = new SparePartsStartPanel(solvedPuzzles, this::startGame,
-			this::showToday, this::showCalendar);
+			this::showToday, this::showCalendar, this::showRules, this::showAbout);
 	private final CalendarPanel calendarPanel = new CalendarPanel(solvedPuzzles, this::showDay, this::showStart);
 	private final SparePartsPanel gamePanel;
+	private final AboutDialog aboutDialog = new AboutDialog(this, GameSite.SPARE_PARTS, VERSION,
+			Logo.createIcon(SparePartsApp.class, "icon.png", AboutDialog.LOGO_WIDTH), ATTRIBUTION);
 	/** The older day the player picked, or null for today. */
 	private LocalDate olderDay;
 	/** The menu items that only work during a game. */
@@ -165,6 +167,14 @@ public class SparePartsApp extends JFrame {
 		gameItems.forEach(item -> item.setEnabled(isGame));
 	}
 
+	private void showRules() {
+		JOptionPane.showMessageDialog(this, RULES.strip(), "How to Play", JOptionPane.PLAIN_MESSAGE);
+	}
+
+	private void showAbout() {
+		aboutDialog.show();
+	}
+
 	private JMenuBar createMenuBar() {
 		JMenu menu = new JMenu("Game");
 		addItem(menu, "Today's Puzzle", this::showToday);
@@ -172,11 +182,9 @@ public class SparePartsApp extends JFrame {
 		gameItems.add(addItem(menu, "Change Level", this::showStart));
 		menu.addSeparator();
 		gameItems.add(addItem(menu, "Show Solution", gamePanel::showSolution));
-		addItem(menu, "How to Play", () -> JOptionPane.showMessageDialog(this, RULES.strip(), "How to Play",
-				JOptionPane.PLAIN_MESSAGE));
+		addItem(menu, "How to Play", this::showRules);
 		GameSite.SPARE_PARTS.addOtherGames(menu);
-		new AboutDialog(this, GameSite.SPARE_PARTS, VERSION,
-				Logo.createIcon(SparePartsApp.class, "icon.png", AboutDialog.LOGO_WIDTH), ATTRIBUTION).install(menu);
+		aboutDialog.install(menu);
 		JMenuBar bar = new JMenuBar();
 		bar.add(menu);
 		return bar;

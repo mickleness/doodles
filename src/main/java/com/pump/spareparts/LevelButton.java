@@ -11,7 +11,7 @@ import javax.swing.JButton;
 
 import com.pump.rollover.Theme;
 
-/** Starts a level. This shows the level's name and description. */
+/** Starts a level. The start panel shows the level's description when the mouse is over this. */
 class LevelButton extends JButton {
 	private static final long serialVersionUID = 1L;
 
@@ -25,7 +25,8 @@ class LevelButton extends JButton {
 		Color color = level.getColor();
 		setBackground(color);
 		setForeground(Theme.getContrastingColor(color));
-		setPreferredSize(new Dimension(380, 92));
+		setPreferredSize(new Dimension(240, 48));
+		setMinimumSize(getPreferredSize());
 		setContentAreaFilled(false);
 		setBorderPainted(false);
 		setSolved(false);
@@ -51,12 +52,10 @@ class LevelButton extends JButton {
 			g.setColor(pressed ? getBackground().darker() : getBackground());
 			g.fill(new RoundRectangle2D.Double(0, 0, getWidth(), getHeight(), 10, 10));
 			g.setColor(getForeground());
-			g.setFont(Theme.displayFont(32));
-			Theme.paintCentered(g, level.getTitle(), new Rectangle2D.Double(0, 10, getWidth(), 42));
-			g.setFont(Theme.textFont(18));
-			Theme.paintCentered(g, level.getDescription(), new Rectangle2D.Double(0, 53, getWidth(), 26));
+			g.setFont(Theme.displayFont(26));
+			Theme.paintCentered(g, level.getTitle(), new Rectangle2D.Double(0, 0, getWidth(), getHeight()));
 			if (solved)
-				SparePartsBoard.paintCheckMark(g, getWidth() - 34, 32, 30);
+				SparePartsBoard.paintCheckMark(g, getWidth() - 26, getHeight() / 2.0, 23);
 		} finally {
 			g.dispose();
 		}

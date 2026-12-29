@@ -14,17 +14,18 @@
 <main id="start" class="screen" hidden>
 	<h1>Spare Parts</h1>
 	<p id="start-day"></p>
-	<p class="dim">Select a difficulty level</p>
+	<p id="level-description" class="dim"></p>
 	<div id="levels"></div>
 	<nav>
 		<button id="today">Today</button>
-		<button id="older">Older Puzzles</button>
 	</nav>
 	<nav class="links">
+		<button id="older">Older Puzzles</button>
 		<button data-dialog="rules">How to Play</button>
 		<button data-dialog="about">About</button>
 		<a href="https://mickleness.github.io/doodles/">Home</a>
 	</nav>
+	<canvas id="trading" aria-hidden="true"></canvas>
 </main>
 
 <main id="calendar" class="screen" hidden>
@@ -96,7 +97,7 @@
 <dialog id="about" aria-label="About Spare Parts">
 	<div>
 		<img src="images/icon.png" alt="Spare Parts" width="220">
-		<p>Version 0.2</p>
+		<p>Version 0.3</p>
 		<p>Vibe coded by Claude.<br>Designed by <button id="email">Jeremy Wood</button>.</p>
 		<p>Puzzles made with the <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noopener">CMU Pronouncing Dictionary</a>.<br>
 			Copyright © 1993-2015 Carnegie Mellon University.<br><a href="cmudict-LICENSE.txt" target="_blank">License</a></p>
@@ -109,6 +110,7 @@
 <script src="theme.js"></script>
 <script src="game.js"></script>
 <script src="board.js"></script>
+<script src="trading.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

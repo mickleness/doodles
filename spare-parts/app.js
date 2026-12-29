@@ -9,6 +9,7 @@ const LEVEL_COLORS = new Map(LEVELS.map((level, i) => [level, Theme.getRoundColo
 
 const board = new Board($('board'), letterDropped);
 const confetti = new Confetti($('confetti'));
+const tradingWords = new TradingWords($('trading'), document.querySelector('#start h1'), document.querySelector('#start .links'));
 
 /** The older day the player picked, or null for today. */
 let olderDay = null;
@@ -53,6 +54,10 @@ function showScreen(id) {
 		screen.hidden = screen.id !== id;
 	scrollTo(0, 0);
 	board.paint();
+	if (id === 'start')
+		tradingWords.start();
+	else
+		tradingWords.stop();
 }
 
 const getDay = () => olderDay ?? getToday();
@@ -63,19 +68,28 @@ function showStart() {
 	showScreen('start');
 }
 
+/** Describe the level that the pointer is over, or ask the player to pick one if this is null. */
+function describeLevel(level) {
+	$('level-description').textContent = level?.description ?? 'Select a difficulty level';
+}
+
 function refreshStart() {
 	const day = getDay(), today = getToday();
 	$('start-day').textContent = (day === today ? 'Today \u00b7 ' : '') + formatDay(day);
 	$('today').hidden = day === today;
 	$('older').disabled = today === FIRST_DAY;
+	describeLevel(null);
 	$('levels').replaceChildren(...LEVELS.map(level => {
-		const button = createElement('button', 'level');
+		const button = createElement('button', 'level', level.title);
 		button.style.background = LEVEL_COLORS.get(level);
-		button.append(createElement('b', '', level.title), level.description);
-		if (SolvedPuzzles.isSolved(level, day)) {
+		const solved = SolvedPuzzles.isSolved(level, day);
+		if (solved)
 			button.append(createCheckMark());
-			button.setAttribute('aria-label', `${level.title}. ${level.description}. Solved`);
-		}
+		button.setAttribute('aria-label', `${level.title}. ${level.description}${solved ? '. Solved' : ''}`);
+		for (const type of ['pointerenter', 'focus'])
+			button.addEventListener(type, () => describeLevel(level));
+		for (const type of ['pointerleave', 'blur'])
+			button.addEventListener(type, () => describeLevel(null));
 		button.addEventListener('click', () => startGame(level, getDay()));
 		return button;
 	}));

@@ -7,7 +7,7 @@ const HINTS = Object.values(Hint);
 /** Blue, purple and pink, from the easiest level to the hardest. */
 const LEVEL_COLORS = new Map(LEVELS.map((level, i) => [level, Theme.getRoundColor([1, 3, 4][i])]));
 
-const board = new Board($('board'), letterDropped);
+const board = new Board($('board'), letterMoved);
 const confetti = new Confetti($('confetti'));
 const tradingWords = new TradingWords($('trading'), document.querySelector('#start h1'), document.querySelector('#start .links'));
 
@@ -47,7 +47,7 @@ function createCheckMark() {
 
 function showScreen(id) {
 	confetti.stop();
-	board.cancelDrag();
+	board.cancelMove();
 	if (game)
 		setPendingHint(null);
 	for (const screen of document.querySelectorAll('.screen'))
@@ -197,18 +197,18 @@ function reset() {
 		return;
 	}
 	game.clear();
-	board.cancelDrag();
+	board.cancelMove();
 	setPendingHint(null);
 }
 
 /** Give up on this puzzle. */
 function showSolution() {
 	game.showSolution();
-	board.cancelDrag();
+	board.cancelMove();
 	setPendingHint(null);
 }
 
-function letterDropped(move) {
+function letterMoved(move) {
 	refresh(move);
 	celebrateIfSolved();
 }
@@ -261,6 +261,8 @@ function getMessage(move) {
 	if (game.isSolved())
 		// the board already says "Good Job!"
 		return game.usedHints.size ? '' : 'Solved without any hints!';
+	if (board.selected !== -1)
+		return 'Now click where it goes';
 	for (const row of game.getTargetRows()) {
 		// a word with 1 new letter might be waiting for another one
 		const finished = game.isEveryLetterPlaced() || game.getPlacedCount(row) === MAX_REPLACEMENTS;
@@ -316,7 +318,7 @@ function getHintDescription(hint) {
 
 /** Use a hint, or start picking a letter for it. */
 function hintClicked(hint) {
-	board.cancelDrag();
+	board.cancelMove();
 	if (hint.needsLetter) {
 		setPendingHint(hint);
 		return;

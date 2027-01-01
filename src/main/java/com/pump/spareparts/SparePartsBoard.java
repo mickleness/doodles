@@ -32,7 +32,8 @@ import com.pump.rollover.Theme;
 /**
  * Shows four words. Once the player knows which one to take apart, that's above the three
  * words to change. The player drags letters
- * onto the words, between them, or off of them again. Hints appear beside the words: the
+ * onto the words, between them, or off of them again. They can also click a letter, and then
+ * click where it goes. Hints appear beside the words: the
  * letters that belong to a word on the left, and dots and marks on the right.
  */
 class SparePartsBoard extends JComponent {
@@ -60,13 +61,22 @@ class SparePartsBoard extends JComponent {
 	static final Color NEW_WORD_COLOR = Theme.getRoundColor(1);
 	private static final Color RIGHT_COLOR = Theme.getRoundColor(2);
 	private static final Color WRONG_COLOR = Theme.getRoundColor(4);
+	/** How many pixels the mouse can move during a click. More than that is a drag. */
+	private static final int CLICK_SLOP = 4;
 	private static final int BLINK_COUNT = 3;
 	private static final int BLINK_MILLIS = 220;
 	private static final Color WORD_TILE = new Color(0x3A3A3C);
 
 	private SparePartsGame game;
-	/** Called after the player drops a letter, with the reason if it wasn't allowed. */
-	private final Consumer<Move> onDrop;
+	/** Called after the player moves or selects a letter, with the reason if a move wasn't allowed. */
+	private final Consumer<Move> onMove;
+
+	/** The letter the player clicked, which goes wherever they click next, or -1. */
+	private int selected = -1;
+	/** Where the mouse was pressed, or null if it isn't pressed or after a drag starts. */
+	private Point pressPoint;
+	/** The movable letter that was pressed, or -1. */
+	private int pressedLetter = -1;
 
 	/** The letter being dragged, or -1. */
 	private int dragged = -1;
@@ -90,8 +100,8 @@ class SparePartsBoard extends JComponent {
 	private int confirmBlinksLeft;
 	private final Timer confirmTimer = new Timer(BLINK_MILLIS, e -> blinkConfirmation());
 
-	SparePartsBoard(Consumer<Move> onDrop) {
-		this.onDrop = onDrop;
+	SparePartsBoard(Consumer<Move> onMove) {
+		this.onMove = onMove;
 		setPreferredSize(new Dimension(WIDTH, HEIGHT));
 		setMinimumSize(getPreferredSize());
 		MouseAdapter mouse = new MouseAdapter() {
@@ -102,20 +112,28 @@ class SparePartsBoard extends JComponent {
 				if (pickable != null)
 					pick(e.getPoint());
 				else
-					startDrag(e.getPoint());
+					startPress(e.getPoint());
 			}
 
 			@Override
 			public void mouseDragged(MouseEvent e) {
+				if (pressPoint != null)
+					startDragIfMoved(e.getPoint());
 				if (dragged != -1)
 					moveDrag(e.getPoint());
 			}
 
 			@Override
 			public void mouseReleased(MouseEvent e) {
-				if (dragged != -1 && SwingUtilities.isLeftMouseButton(e)) {
-					moveDrag(e.getPoint());
-					drop();
+				if (SwingUtilities.isLeftMouseButton(e)) {
+					if (pressPoint != null)
+						startDragIfMoved(e.getPoint());
+					if (pressPoint != null) {
+						click(pressPoint, pressedLetter);
+					} else if (dragged != -1) {
+						moveDrag(e.getPoint());
+						drop();
+					}
 				}
 				updateCursor(e.getPoint());
 			}
@@ -135,12 +153,12 @@ class SparePartsBoard extends JComponent {
 		blinksLeft = 0;
 		confirmTimer.stop();
 		confirmBlinksLeft = 0;
-		cancelDrag();
+		cancelMove();
 	}
 
-	/** Let the player pick a letter for a hint, instead of dragging. */
+	/** Let the player pick a letter for a hint, instead of moving one. */
 	void startPicking(IntPredicate pickable, IntConsumer onPick) {
-		cancelDrag();
+		cancelMove();
 		this.pickable = pickable;
 		this.onPick = onPick;
 	}
@@ -193,9 +211,15 @@ class SparePartsBoard extends JComponent {
 		return confirmBlinksLeft % 2 == 1;
 	}
 
-	/** Put the letter that's being dragged back where it was. */
-	void cancelDrag() {
-		dragged = -1;
+	/** Whether the player clicked a letter, and hasn't clicked where it goes yet. */
+	boolean isLetterSelected() {
+		return selected != -1;
+	}
+
+	/** Put the letter that's being dragged back where it was, and deselect the one that's selected. */
+	void cancelMove() {
+		pressPoint = null;
+		selected = dragged = -1;
 		if (game != null)
 			game.releaseSource();
 		repaint();
@@ -267,19 +291,88 @@ class SparePartsBoard extends JComponent {
 
 	private void updateCursor(Point p) {
 		int letter = getLetterAt(p);
-		boolean hand = game.getSourceRow() == -1 ? getCellAt(p) != null : letter != -1 && (pickable != null ? pickable.test(letter) : game.isMovable(letter));
+		boolean hand;
+		if (game.getSourceRow() == -1)
+			hand = getCellAt(p) != null;
+		else if (pickable != null)
+			hand = letter != -1 && pickable.test(letter);
+		else
+			hand = letter != -1 && game.isMovable(letter) || selected != -1 && isDestination(p);
 		setCursor(Cursor.getPredefinedCursor(hand ? Cursor.HAND_CURSOR : Cursor.DEFAULT_CURSOR));
 	}
 
-	private void startDrag(Point p) {
+	/** Whether the selected letter can go where a point is. */
+	private boolean isDestination(Point p) {
+		Cell target = getTargetAt(p.x, p.y);
+		return target == null ? isOnSource(p) : game.checkMove(selected, target) == Move.ALLOWED;
+	}
+
+	private boolean isOnSource(Point p) {
+		Cell cell = getCellAt(p);
+		return cell != null && cell.row() == game.getSourceRow();
+	}
+
+	/** This might turn into a click or a drag. */
+	private void startPress(Point p) {
 		Cell cell = getCellAt(p);
 		if (game.getSourceRow() == -1 && cell != null)
 			game.chooseSource(cell.row());
 		int letter = getLetterAt(p);
-		if (letter == -1 && cell != null && !game.isStartingWordShown() && cell.row() != game.getSourceRow())
-			onDrop.accept(Move.OTHER_SOURCE);
-		if (letter == -1 || !game.isMovable(letter))
+		if (selected == -1 && letter == -1 && cell != null && !game.isStartingWordShown()
+				&& cell.row() != game.getSourceRow())
+			onMove.accept(Move.OTHER_SOURCE);
+		if (letter != -1 && !game.isMovable(letter))
+			letter = -1;
+		if (letter == -1 && selected == -1)
 			return;
+		pressPoint = p;
+		pressedLetter = letter;
+		repaint();
+	}
+
+	/** Start dragging the letter that was pressed, if the mouse moved too far for a click. */
+	private void startDragIfMoved(Point p) {
+		if (pressedLetter == -1 || pressPoint.distance(p) <= CLICK_SLOP)
+			return;
+		Point start = pressPoint;
+		pressPoint = null;
+		if (selected != -1) {
+			selected = -1;
+			onMove.accept(Move.ALLOWED);
+		}
+		startDrag(pressedLetter, start);
+	}
+
+	/**
+	 * Select a letter, or move the one that's already selected. If it can't go there, it stays
+	 * selected.
+	 *
+	 * @param letter the movable letter at this point, or -1.
+	 */
+	private void click(Point p, int letter) {
+		pressPoint = null;
+		Cell target = getTargetAt(p.x, p.y);
+		Move move = Move.ALLOWED;
+		if (selected == -1) {
+			selected = letter;
+		} else if (letter == selected) {
+			cancelMove();
+		} else if (target != null) {
+			move = game.place(selected, target);
+			if (move == Move.ALLOWED)
+				cancelMove();
+		} else if (letter != -1) {
+			selected = letter;
+		} else {
+			// clicking the starting word takes the letter back, and clicking anything else only deselects it
+			if (isOnSource(p))
+				game.remove(selected);
+			cancelMove();
+		}
+		onMove.accept(move);
+	}
+
+	private void startDrag(int letter, Point p) {
 		dragged = letter;
 		Rectangle2D r = getLetterBounds(letter);
 		// a small tile grows to its full size when it's dragged
@@ -295,8 +388,11 @@ class SparePartsBoard extends JComponent {
 
 	/** Return the cell that the center of the dragged letter is over, or null. */
 	private Cell getTarget() {
-		double x = dragLocation.x + TILE_SIZE / 2.0;
-		double y = dragLocation.y + TILE_SIZE / 2.0;
+		return getTargetAt(dragLocation.x + TILE_SIZE / 2.0, dragLocation.y + TILE_SIZE / 2.0);
+	}
+
+	/** Return the cell at a point that a letter could be put on, or null. */
+	private Cell getTargetAt(double x, double y) {
 		// include half of the gap around each tile, so there's nowhere in a word to miss
 		double column = Math.floor((x - getLeft() + (PITCH - TILE_SIZE) / 2.0) / PITCH);
 		if (column < 0 || column >= SparePartsPuzzle.WORD_LENGTH)
@@ -318,8 +414,8 @@ class SparePartsBoard extends JComponent {
 			game.remove(dragged);
 		else
 			move = game.place(dragged, target);
-		cancelDrag();
-		onDrop.accept(move);
+		cancelMove();
+		onMove.accept(move);
 	}
 
 	@Override
@@ -340,7 +436,7 @@ class SparePartsBoard extends JComponent {
 					paintOutline(g, getSourceBounds(letter), Theme.EMPTY_BORDER, 2);
 				if (letter != dragged)
 					paintLetter(g, letter, getLetterBounds(letter));
-				if (pickable != null && pickable.test(letter))
+				if (pickable != null && pickable.test(letter) || letter == selected)
 					paintOutline(g, getLetterBounds(letter), Theme.TEXT, 3);
 			}
 			if (game.getSourceRow() != -1 && game.isRowWrong(game.getSourceRow()) && isWrongMarkVisible())

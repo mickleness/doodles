@@ -25,7 +25,7 @@ import com.pump.rollover.GameSite;
 import com.pump.rollover.Logo;
 
 /**
- * Spare Parts: a word game about dragging the letters of one word on top of three others. See
+ * Spare Parts: a word game about moving the letters of one word on top of three others. See
  * {@link SparePartsPuzzle} for the rules.
  */
 public class SparePartsApp extends JFrame {
@@ -40,12 +40,13 @@ public class SparePartsApp extends JFrame {
 			""";
 
 	private static final String RULES = """
-			Take one of the four words apart: drag all of its letters onto the other three, to make three new words.
+			Take one of the four words apart: move all of its letters onto the other three, to make three new words.
 			Only one word works as the starting word.
 
 			One word gets 1 letter and the other two get 2 letters each. The dots show how many each word gets.
 			A letter can go in any position, but it has to cover a different letter.
-			To take a letter back, drag it off of the words.
+			To move a letter, drag it. Or click it, and then click where it goes.
+			To take a letter back, drag it off of the words. Or click it, and then click the starting word.
 			A word turns blue when it's a real word, but it might not be the right one.
 			Every level has a new puzzle each day, and you can go back to play the older ones.
 

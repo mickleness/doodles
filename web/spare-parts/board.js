@@ -1,6 +1,7 @@
 'use strict';
 
-// Shows the four words, and lets the player drag letters. This is a port of
+// Shows the four words, and lets the player move letters. They can drag a letter, or tap it and
+// then tap where it goes. This is a port of
 // SparePartsBoard.java, with narrower sides so the tiles are bigger on phones.
 
 const TILE = 68;
@@ -28,6 +29,9 @@ const RIGHT_COLOR = Theme.getRoundColor(2);
 const WRONG_COLOR = Theme.getRoundColor(4);
 const WORD_TILE = '#3A3A3C';
 const KEY_COLOR = '#818384';
+/** How many pixels the pointer can move during a tap. More than that is a drag. Fingers are less steady than a mouse. */
+const MOUSE_SLOP = 4;
+const TOUCH_SLOP = 10;
 const BLINK_COUNT = 3;
 const BLINK_MILLIS = 220;
 
@@ -60,11 +64,15 @@ class Blinker {
 }
 
 class Board {
-	/** @param onDrop called after the player drops a letter, with the reason if it wasn't allowed. */
-	constructor(canvas, onDrop) {
+	/** @param onMove called after the player moves or selects a letter, with the reason if a move wasn't allowed. */
+	constructor(canvas, onMove) {
 		this.canvas = canvas;
-		this.onDrop = onDrop;
+		this.onMove = onMove;
 		this.game = null;
+		/** The letter the player tapped, which goes wherever they tap next, or -1. */
+		this.selected = -1;
+		/** Where the pointer went down, and the movable letter there or -1. This is null if it isn't down, or after a drag starts. */
+		this.press = null;
 		/** The letter being dragged, or -1. */
 		this.dragged = -1;
 		/** The top left corner of the dragged letter, and where the pointer is in it. */
@@ -86,9 +94,9 @@ class Board {
 			if (this.pickable) {
 				this.pick(p);
 			} else {
-				this.startDrag(p);
+				this.startPress(p, e);
 				// keep getting events if the pointer leaves the board
-				if (this.dragged !== -1)
+				if (this.press)
 					canvas.setPointerCapture(e.pointerId);
 			}
 		});
@@ -96,20 +104,33 @@ class Board {
 			if (!e.isPrimary)
 				return;
 			const p = this.toPoint(e);
+			if (this.press)
+				this.startDragIfMoved(e);
 			if (this.dragged !== -1)
 				this.moveDrag(p);
-			else
+			else if (!this.press)
 				this.updateCursor(p);
 		});
 		canvas.addEventListener('pointerup', e => {
-			if (this.dragged === -1 || !e.isPrimary)
+			if (!e.isPrimary || (!this.press && this.dragged === -1))
 				return;
 			const p = this.toPoint(e);
-			this.moveDrag(p);
-			this.drop();
+			if (this.press)
+				this.startDragIfMoved(e);
+			if (this.press) {
+				this.tap(this.press);
+			} else {
+				this.moveDrag(p);
+				this.drop();
+			}
 			this.updateCursor(p);
 		});
-		canvas.addEventListener('pointercancel', () => this.cancelDrag());
+		canvas.addEventListener('pointercancel', e => {
+			if (!e.isPrimary || (!this.press && this.dragged === -1))
+				return;
+			this.cancelMove();
+			this.onMove(Move.ALLOWED);
+		});
 		new ResizeObserver(() => this.paint()).observe(canvas);
 	}
 
@@ -123,12 +144,12 @@ class Board {
 		this.game = game;
 		this.wrongBlinker.stop();
 		this.confirmBlinker.stop();
-		this.cancelDrag();
+		this.cancelMove();
 	}
 
-	/** Let the player pick a letter for a hint, instead of dragging. onPick gets -1 if they click something else. */
+	/** Let the player pick a letter for a hint, instead of moving one. onPick gets -1 if they click something else. */
 	startPicking(pickable, onPick) {
-		this.cancelDrag();
+		this.cancelMove();
 		this.pickable = pickable;
 		this.onPick = onPick;
 		this.paint();
@@ -150,9 +171,10 @@ class Board {
 		this.confirmBlinker.start();
 	}
 
-	/** Put the letter that's being dragged back where it was. */
-	cancelDrag() {
-		this.dragged = -1;
+	/** Put the letter that's being dragged back where it was, and deselect the one that's selected. */
+	cancelMove() {
+		this.press = null;
+		this.selected = this.dragged = -1;
 		this.game?.releaseSource();
 		this.paint();
 	}
@@ -206,25 +228,83 @@ class Board {
 		return this.game.sourceRow === -1 ? -1 : LETTERS.findIndex(i => contains(this.getLetterBounds(i), p));
 	}
 
-	// ---- dragging ----
+	// ---- moving letters ----
 
 	updateCursor(p) {
 		const letter = this.getLetterAt(p);
 		const hand = this.game.sourceRow === -1 ? this.getCellAt(p) !== NOWHERE
-			: letter !== -1 && (this.pickable ? this.pickable(letter) : this.game.isMovable(letter));
+			: this.pickable ? letter !== -1 && this.pickable(letter)
+			: (letter !== -1 && this.game.isMovable(letter)) || (this.selected !== -1 && this.isDestination(p));
 		this.canvas.style.cursor = hand ? 'pointer' : 'default';
 	}
 
-	startDrag(p) {
+	/** Whether the selected letter can go where a point is. */
+	isDestination(p) {
+		const target = this.getTargetAt(p);
+		return target === NOWHERE ? this.isOnSource(p) : this.game.checkMove(this.selected, target) === Move.ALLOWED;
+	}
+
+	isOnSource(p) {
+		const cell = this.getCellAt(p);
+		return cell !== NOWHERE && getRow(cell) === this.game.sourceRow;
+	}
+
+	/** This might turn into a tap or a drag. */
+	startPress(p, e) {
 		const game = this.game;
 		const cell = this.getCellAt(p);
 		if (game.sourceRow === -1 && cell !== NOWHERE)
 			game.chooseSource(getRow(cell));
-		const letter = this.getLetterAt(p);
-		if (letter === -1 && cell !== NOWHERE && !game.isStartingWordShown() && getRow(cell) !== game.sourceRow)
-			this.onDrop(Move.OTHER_SOURCE);
-		if (letter === -1 || !game.isMovable(letter))
+		let letter = this.getLetterAt(p);
+		if (this.selected === -1 && letter === -1 && cell !== NOWHERE && !game.isStartingWordShown() && getRow(cell) !== game.sourceRow)
+			this.onMove(Move.OTHER_SOURCE);
+		if (letter !== -1 && !game.isMovable(letter))
+			letter = -1;
+		if (letter === -1 && this.selected === -1)
 			return;
+		this.press = { p, letter, clientX: e.clientX, clientY: e.clientY };
+		this.paint();
+	}
+
+	/** Start dragging the letter that was pressed, if the pointer moved too far for a tap. */
+	startDragIfMoved(e) {
+		const { p, letter, clientX, clientY } = this.press;
+		const slop = e.pointerType === 'mouse' ? MOUSE_SLOP : TOUCH_SLOP;
+		if (letter === -1 || Math.hypot(e.clientX - clientX, e.clientY - clientY) <= slop)
+			return;
+		this.press = null;
+		if (this.selected !== -1) {
+			this.selected = -1;
+			this.onMove(Move.ALLOWED);
+		}
+		this.startDrag(letter, p);
+	}
+
+	/** Select a letter, or move the one that's already selected. If it can't go there, it stays selected. */
+	tap({ p, letter }) {
+		this.press = null;
+		const target = this.getTargetAt(p);
+		let move = Move.ALLOWED;
+		if (this.selected === -1) {
+			this.selected = letter;
+		} else if (letter === this.selected) {
+			this.cancelMove();
+		} else if (target !== NOWHERE) {
+			move = this.game.place(this.selected, target);
+			if (move === Move.ALLOWED)
+				this.cancelMove();
+		} else if (letter !== -1) {
+			this.selected = letter;
+		} else {
+			// tapping the starting word takes the letter back, and tapping anything else only deselects it
+			if (this.isOnSource(p))
+				this.game.remove(this.selected);
+			this.cancelMove();
+		}
+		this.onMove(move);
+	}
+
+	startDrag(letter, p) {
 		const r = this.getLetterBounds(letter);
 		this.dragged = letter;
 		// a small tile grows to its full size when it's dragged
@@ -241,9 +321,13 @@ class Board {
 
 	/** Return the cell that the center of the dragged letter is over, or NOWHERE. */
 	getTarget() {
+		return this.getTargetAt({ x: this.dragX + TILE / 2, y: this.dragY + TILE / 2 });
+	}
+
+	/** Return the cell at a point that a letter could be put on, or NOWHERE. */
+	getTargetAt({ x, y }) {
 		// include half of the gap around each tile, so there's nowhere in a word to miss
 		const margin = (PITCH - TILE) / 2;
-		const x = this.dragX + TILE / 2, y = this.dragY + TILE / 2;
 		const column = Math.floor((x - SIDE + margin) / PITCH);
 		if (column < 0 || column >= WORD_LENGTH)
 			return NOWHERE;
@@ -259,8 +343,8 @@ class Board {
 			this.game.remove(this.dragged);
 		else
 			move = this.game.place(this.dragged, target);
-		this.cancelDrag();
-		this.onDrop(move);
+		this.cancelMove();
+		this.onMove(move);
 	}
 
 	// ---- painting ----
@@ -290,7 +374,7 @@ class Board {
 				paintOutline(g, this.getSourceBounds(letter), Theme.EMPTY_BORDER, 2);
 			if (letter !== this.dragged)
 				this.paintLetter(g, letter, this.getLetterBounds(letter));
-			if (this.pickable?.(letter))
+			if (this.pickable?.(letter) || letter === this.selected)
 				paintOutline(g, this.getLetterBounds(letter), Theme.TEXT, 3);
 		}
 		if (game.sourceRow !== -1 && game.rowWrong[game.sourceRow] && !this.wrongBlinker.isOdd())

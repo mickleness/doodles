@@ -42,7 +42,7 @@ class SparePartsPanel extends JPanel {
 
 	private final JLabel subtitle = createLabel(18, Theme.DIM_TEXT);
 	private final JLabel message = createLabel(20, Theme.TEXT);
-	private final SparePartsBoard board = new SparePartsBoard(this::letterDropped);
+	private final SparePartsBoard board = new SparePartsBoard(this::letterMoved);
 	private final Confetti confetti = new Confetti(this);
 	private final HintMenu hintMenu = new HintMenu(this::hintClicked);
 	/** The hint the player is picking a letter for, or null. */
@@ -125,7 +125,7 @@ class SparePartsPanel extends JPanel {
 	void pause() {
 		confetti.stop();
 		hintMenu.setVisible(false);
-		board.cancelDrag();
+		board.cancelMove();
 		setPendingHint(null);
 	}
 
@@ -136,14 +136,14 @@ class SparePartsPanel extends JPanel {
 			return;
 		}
 		game.clear();
-		board.cancelDrag();
+		board.cancelMove();
 		setPendingHint(null);
 	}
 
 	/** Give up on this puzzle. */
 	void showSolution() {
 		game.showSolution();
-		board.cancelDrag();
+		board.cancelMove();
 		setPendingHint(null);
 	}
 
@@ -161,7 +161,7 @@ class SparePartsPanel extends JPanel {
 
 	/** Use a hint, or start picking a letter for it. */
 	private void hintClicked(Hint hint) {
-		board.cancelDrag();
+		board.cancelMove();
 		if (hint.needsLetter()) {
 			setPendingHint(hint);
 			return;
@@ -206,7 +206,7 @@ class SparePartsPanel extends JPanel {
 		celebrateIfSolved();
 	}
 
-	private void letterDropped(Move move) {
+	private void letterMoved(Move move) {
 		refresh(move);
 		celebrateIfSolved();
 	}
@@ -258,6 +258,8 @@ class SparePartsPanel extends JPanel {
 		if (game.isSolved())
 			// the board already says "Good Job!", and a space keeps the label's height
 			return game.isAnyHintUsed() ? " " : "Solved without any hints!";
+		if (board.isLetterSelected())
+			return "Now click where it goes";
 		for (int row = 0; row < game.getRowCount(); row++) {
 			if (row == game.getSourceRow())
 				continue;
